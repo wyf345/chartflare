@@ -1,6 +1,8 @@
-# Market Cinema
+# ChartFlare
 
-**把一张行情表拍成竖屏短片。** 用节拍安排行情，用事件解释转折，让镜头追随价格。Python 本地渲染，输出带声音的 H.264 / AAC MP4。
+**Turn market history into cinematic motion.**
+
+把一张行情表拍成竖屏短片。用节拍安排行情，用事件解释转折，让镜头追随价格。Python 本地渲染，输出带声音的 H.264 / AAC MP4。
 
 A local, beat-driven renderer for market stories. Supply a CSV, optionally add your own soundtrack, and render a portrait video. The example is entirely fictional.
 
