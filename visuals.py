@@ -207,9 +207,8 @@ class Renderer:
             alpha = int(255*progress)
             text(26, 732, f"{data[0].day.year}   /   {item.day.year}", 15, gold, 400)
             text(26, 774+round(12*(1-progress)), label, 33, (248,249,252,alpha), 488)
-        text(26, 894, "MARKET CINEMA", 14, muted, 250)
+        text(26, 894, "ChartFlare", 14, muted, 250)
         text(512, 894, "LOG   /   SSE-02", 14, muted, 200, "rt")
         draw.line((26*scale,930*scale,514*scale,930*scale),fill="#293745",width=2*scale)
         draw.line((26*scale,930*scale,(26+488*t/tl.duration)*scale,930*scale),fill=gold,width=2*scale)
         return np.asarray(pic)
-

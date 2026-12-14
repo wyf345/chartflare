@@ -1,23 +1,46 @@
-# ChartFlare
+![ChartFlare • Turn market history into cinematic motion.](storyboard.png)
 
-**Turn market history into cinematic motion.**
+<div align="center">
 
-把一张行情表拍成竖屏短片。用节拍安排行情，用事件解释转折，让镜头追随价格。Python 本地渲染，输出带声音的 H.264 / AAC MP4。
+**让金融历史拥有电影般的表现力。**
 
-A local, beat-driven renderer for market stories. Supply a CSV, optionally add your own soundtrack, and render a portrait video. The example is entirely fictional.
+[简体中文](README.md) · [English](README.en.md) · [SSE-02](SSE-02.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
+
+</div>
+
+**ChartFlare** 把一张行情表拍成 9∶16 竖屏短片。你决定哪一拍出现新闻、哪一拍突破或下挫，镜头跟随折线移动，最后拉远看完整段历史。
+
+上图截自虚构的「海风指数」。第 18 拍，台风逼近，风场停机。两拍多以后，价格从 79 跌到 61，闪电才落下。把新闻和价格分开编排，就能给观众留出读完标题的时间。
 
 ## 第一次运行
 
-使用 Python 3.10 或更高版本。在项目目录中执行以下命令。
+下载并解压项目，在项目目录打开终端。使用 Python 3.10 或更高版本。
 
 ```sh
 python -m pip install -r requirements.txt
+python preview.py
 python market_cinema.py
 ```
 
-默认生成约 20.6 秒的 `demo.mp4`。示例“海风指数”完全虚构，演示风场并网、停机与恢复的故事。程序合成低鼓、焰火和雷声，默认没有背景歌。运行渲染器不需要联网或 API 密钥。
+| 输出 | 用途 |
+| --- | --- |
+| `preview.png` | 预览轻涨、突破、下挫和全景。没有特效时按时间取样 |
+| `demo.mp4` | 约 20.6 秒，H.264 视频和 AAC 音频，内置合成低鼓、焰火和雷声，默认无配乐 |
+
+安装后可离线使用，无需 API 密钥。已有文件不会被覆盖，再次运行时用 `-o` 换一个文件名。
+
+<details>
+<summary>复现首页分镜或指定字体</summary>
+
+按秒指定四个时刻，程序会取最近的视频帧。
+
+```sh
+python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
+```
 
 支持 Windows 微软雅黑、macOS 苹方和 Linux Noto Sans CJK 常见安装路径。找不到字体时用 `--font` 指定本机字体文件。已在 Windows + Python 3.10 实测。
+
+</details>
 
 ## 制作自己的短片
 
@@ -41,6 +64,7 @@ date,close,low,high,beat,event,effect
 | effect | 可选，轻涨 lift、突破 burst、下挫 strike，首行留空 |
 
 ```sh
+python preview.py story.csv --title "海风计划" --bpm 104 -o story.png
 python market_cinema.py story.csv --title "海风计划" --bpm 104 -o story.mp4
 ```
 
@@ -65,4 +89,5 @@ python market_cinema.py story.csv --title "海风计划" --music song.wav --bpm 
 
 运行 `python -m unittest -v` 检查时间轴、异常输入、音轨长度和视频导出。欢迎提交可复现的问题，建议使用虚构的最小 CSV 示例。
 
-[MIT License](LICENSE) · 仓库只包含代码、文档与模拟数据。
+[MIT License](LICENSE) · 首页分镜由本仓库的模拟数据和渲染器生成。
+
