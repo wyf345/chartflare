@@ -1,16 +1,30 @@
-![ChartFlare • Turn market history into cinematic motion.](storyboard.png)
-
 <div align="center">
 
-**让金融历史拥有电影般的表现力。**
+<img src="assets/chartflare.svg" alt="ChartFlare" width="300">
+
+**Turn market history into cinematic motion.**
 
 [简体中文](README.md) · [English](README.en.md) · [SSE-02](SSE-02.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
 
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![MIT License](https://img.shields.io/badge/License-MIT-2ea44f) ![Offline](https://img.shields.io/badge/Rendering-Offline-475569)
+
 </div>
+
+![Four frames from the ChartFlare Python renderer](storyboard.png)
 
 **ChartFlare** turns a CSV into a vertical market film. Set the beat for each headline and price move. The camera follows the chart, then pulls back to reveal the whole story.
 
 The fictional offshore wind index above tells a story in two beats. At beat 18 a typhoon shuts down the turbines. At beat 20.25 the index drops from 79 to 61 and lightning strikes. The gap gives viewers time to read the headline.
+
+## Why ChartFlare?
+
+- **Event-driven:** schedule headlines, price changes and effects independently.
+- **Cinematic camera:** follow the chart and pull back for the full story.
+- **Offline rendering:** export a vertical MP4 from CSV without market API keys.
+
+## Try before installing
+
+[Download the standalone HTML preview](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html), save as `index.html`, and open in your browser. Play, pause or scrub the fictional timeline. This illustrates beat mapping; it is not the full video renderer.
 
 ## Run the demo
 
@@ -18,8 +32,8 @@ Extract the ZIP and open a terminal in the project folder. Use Python 3.10 or la
 
 ```sh
 python -m pip install -r requirements.txt
-python preview.py
-python market_cinema.py
+python preview.py example.en.csv --title "Offshore Wind"
+python market_cinema.py example.en.csv --title "Offshore Wind"
 ```
 
 - **preview.png** shows four frames. The renderer looks for a lift, a burst and a strike, fills gaps with time samples and ends on the overview.
@@ -27,7 +41,7 @@ python market_cinema.py
 
 Rendering works offline after installation. No API keys are needed. Use a new output name with `-o` on subsequent runs. For the Chinese demo, install Microsoft YaHei, PingFang or Noto Sans CJK. Both commands accept `--font` with a local font path.
 
-To reproduce the four shots above, specify times in seconds. Each time snaps to the nearest frame.
+To reproduce the four Chinese storyboard shots above, specify times in seconds. Each time snaps to the nearest frame.
 
 ```sh
 python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
@@ -35,7 +49,7 @@ python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
 
 ## Tell your own story
 
-Copy [example.csv](example.csv) to `story.csv` and save it as UTF-8. Select and verify your own price points and headlines before editing. An event can provide context without implying that it caused the move.
+Copy [example.en.csv](example.en.csv) to `story.csv` and save it as UTF-8. Select and verify your own price points and headlines before editing. An event can provide context without implying that it caused the move.
 
 ```csv
 date,close,low,high,beat,event,effect

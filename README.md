@@ -1,16 +1,32 @@
-![ChartFlare • Turn market history into cinematic motion.](storyboard.png)
-
 <div align="center">
 
-**让金融历史拥有电影般的表现力。**
+<img src="assets/chartflare.svg" alt="ChartFlare" width="300">
+
+**Turn market history into cinematic motion.**
+
+让金融历史拥有电影般的表现力。
 
 [简体中文](README.md) · [English](README.en.md) · [SSE-02](SSE-02.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
 
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![MIT License](https://img.shields.io/badge/License-MIT-2ea44f) ![Offline](https://img.shields.io/badge/Rendering-Offline-475569)
+
 </div>
+
+![Four frames from the ChartFlare Python renderer](storyboard.png)
 
 **ChartFlare** 把一张行情表拍成 9∶16 竖屏短片。你决定哪一拍出现新闻、哪一拍突破或下挫，镜头跟随折线移动，最后拉远看完整段历史。
 
 上图截自虚构的「海风指数」。第 18 拍，台风逼近，风场停机。两拍多以后，价格从 79 跌到 61，闪电才落下。把新闻和价格分开编排，就能给观众留出读完标题的时间。
+
+## 为什么选择 ChartFlare
+
+- **事件驱动：** 新闻标题、行情变化、特效可以独立编排。
+- **电影化镜头：** 跟随价格走势，结尾拉远展示全局。
+- **离线生成：** 从 CSV 到竖屏 MP4，无需行情 API 密钥。
+
+## 先体验，再安装
+
+[下载独立 HTML 预览](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html)，保存为 `index.html` 后直接用浏览器打开，支持播放、暂停和拖动进度条。它演示节拍与事件关系，并非完整视频渲染器。完整 MP4 生成方式如下。
 
 ## 第一次运行
 
