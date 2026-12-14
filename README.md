@@ -14,23 +14,29 @@
 
 ![Four frames from the ChartFlare Python renderer](storyboard.png)
 
-**ChartFlare** 把一张行情表拍成 9∶16 竖屏短片。你决定哪一拍出现新闻、哪一拍突破或下挫，镜头跟随折线移动，最后拉远看完整段历史。
+## 让数据成为故事
 
-上图截自虚构的「海风指数」。第 18 拍，台风逼近，风场停机。两拍多以后，价格从 79 跌到 61，闪电才落下。把新闻和价格分开编排，就能给观众留出读完标题的时间。
+ChartFlare 是一款开源金融动画生成工具。将行情、重大事件和音乐节拍编排在同一条时间轴上，生成具有电影感的竖屏视频。
 
-## 为什么选择 ChartFlare
+不只是展示涨跌，更是讲述涨跌背后的故事。
 
-- **事件驱动：** 新闻标题、行情变化、特效可以独立编排。
-- **电影化镜头：** 跟随价格走势，结尾拉远展示全局。
-- **离线生成：** 从 CSV 到竖屏 MP4，无需行情 API 密钥。
+| 叙事 | 镜头 | 节奏 |
+| :--- | :--- | :--- |
+| 让关键事件在恰当的时刻出现 | 跟随行情走势，最终拉远呈现全局 | 将突破、下跌与视觉特效、音效编排在节拍上 |
 
-## 先体验，再安装
+## 从数据到成片
 
-[下载独立 HTML 预览](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html)，保存为 `index.html` 后直接用浏览器打开，支持播放、暂停和拖动进度条。它演示节拍与事件关系，并非完整视频渲染器。完整 MP4 生成方式如下。
+**CSV 行情表 → 事件与节拍 → 动画渲染 → MP4 视频**
 
-## 第一次运行
+上方分镜来自虚构的海上风电指数：台风预警先出现，随后行情下跌、闪电落下。新闻与价格变化可以分别安排，为观众留出理解故事的时间。
 
-下载并解压项目，在项目目录打开终端。使用 Python 3.10 或更高版本。
+[体验动态预览（下载 HTML）](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [查看示例数据](example.csv)
+
+> 将 HTML 保存到本地后，用浏览器打开即可播放、暂停或拖动进度。此预览仅展示时间轴；完整的镜头运动、特效和声音由 Python 渲染器生成。
+
+## 快速开始
+
+需要 Python 3.10+。下载并解压项目，在项目目录打开终端，运行：
 
 ```sh
 python -m pip install -r requirements.txt
@@ -38,27 +44,29 @@ python preview.py
 python market_cinema.py
 ```
 
-| 输出 | 用途 |
+生成两个文件：
+
+| 文件 | 内容 |
 | --- | --- |
-| `preview.png` | 预览轻涨、突破、下挫和全景。没有特效时按时间取样 |
-| `demo.mp4` | 约 20.6 秒，H.264 视频和 AAC 音频，内置合成低鼓、焰火和雷声，默认无配乐 |
+| `preview.png` | 四帧关键画面，快速检查分镜 |
+| `demo.mp4` | 约 20.6 秒的竖屏动画，内置合成音效 |
 
-安装后可离线使用，无需 API 密钥。已有文件不会被覆盖，再次运行时用 `-o` 换一个文件名。
+安装完成后即可离线运行，无需 API 密钥。
 
-<details>
-<summary>复现首页分镜或指定字体</summary>
+## 制作自己的作品
 
-按秒指定四个时刻，程序会取最近的视频帧。
+复制 [example.csv](example.csv) 为 `story.csv`，填入自己的行情、事件与节拍，随后运行：
 
 ```sh
-python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
+python market_cinema.py story.csv --title "我的市场故事" -o story.mp4
 ```
 
-支持 Windows 微软雅黑、macOS 苹方和 Linux Noto Sans CJK 常见安装路径。找不到字体时用 `--font` 指定本机字体文件。已在 Windows + Python 3.10 实测。
+支持自定义音乐、视频分辨率、帧率与节拍。详细参数见下方。
 
-</details>
+<details>
+<summary><b>进阶指南 · 数据格式、音乐、高清导出</b></summary>
 
-## 制作自己的短片
+### CSV 格式与时间轴
 
 复制 [example.csv](example.csv) 为 `story.csv`，替换为经核验、已取样的数据。用 UTF-8 保存。
 
@@ -86,7 +94,7 @@ python market_cinema.py story.csv --title "海风计划" --bpm 104 -o story.mp4
 
 拍号决定时间。第 8 拍在 120 BPM 下对应第 4 秒。用 `--offset 0.3` 将首拍放在音乐开始后 0.3 秒。末尾留四拍拉远。价格纵轴采用对数坐标，横向每个采样点等距，画面中的柱连接前后收盘价。顶部显示最近已抵达的报价，右侧为相对首点的变化。
 
-### 加入自己的音乐
+### 音乐与高清导出
 
 ```sh
 python market_cinema.py story.csv --title "海风计划" --music song.wav --bpm 104 --offset 0.3 --fx-gain 0.85 --width 1080 --fps 60 -o final.mp4
@@ -96,14 +104,29 @@ python market_cinema.py story.csv --title "海风计划" --music song.wav --bpm 
 - 默认 540 × 960、30 fps。可用宽度为 540 和 1080，帧率为 24、30 或 60。音效增益范围为 0 到 2。
 - 请先自行核实数据与新闻，再按乐句取样。当前版本不联网抓行情、不推断新闻因果、不自动识别 BPM。单段最长 15 分钟，已有输出文件会保留。
 
-## 深入了解
+</details>
 
-- [SSE-02 制作方法](SSE-02.md) · 从事件选取到音乐与镜头验收
-- [timeline.py](timeline.py) · 数据校验、节拍映射、跟随与拉远
-- [visuals.py](visuals.py) · 柱线同步、局部回弹与程序化粒子
-- [market_cinema.py](market_cinema.py) · 声音合成、混音与封装
+<details>
+<summary><b>字体与分镜复现</b></summary>
 
-运行 `python -m unittest -v` 检查时间轴、异常输入、音轨长度和视频导出。欢迎提交可复现的问题，建议使用虚构的最小 CSV 示例。
+```sh
+python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
+```
 
-[MIT License](LICENSE) · 首页分镜由本仓库的模拟数据和渲染器生成。
+支持 Windows 微软雅黑、macOS 苹方与 Linux Noto Sans CJK 常见安装路径。可通过 `--font` 指定本机字体。原项目已在 Windows + Python 3.10 实测。已有文件不会被覆盖，可用 `-o` 指定新文件名。
 
+</details>
+
+## 项目信息
+
+[制作方法](SSE-02.md) · [更新日志](CHANGELOG.md) · [时间轴](timeline.py) · [镜头与特效](visuals.py) · [音频与导出](market_cinema.py)
+
+运行 `python -m unittest -v` 执行测试。欢迎提交使用反馈及可复现的问题。
+
+<div align="center">
+
+如果 ChartFlare 对你有帮助，欢迎为项目点亮 Star ⭐
+
+[MIT License](LICENSE) · 首页分镜由仓库内的虚构数据生成。
+
+</div>

@@ -12,23 +12,29 @@
 
 ![Four frames from the ChartFlare Python renderer](storyboard.png)
 
-**ChartFlare** turns a CSV into a vertical market film. Set the beat for each headline and price move. The camera follows the chart, then pulls back to reveal the whole story.
+## Make data tell a story.
 
-The fictional offshore wind index above tells a story in two beats. At beat 18 a typhoon shuts down the turbines. At beat 20.25 the index drops from 79 to 61 and lightning strikes. The gap gives viewers time to read the headline.
+ChartFlare is an open-source tool for cinematic market animations. Arrange prices, key events and musical beats on one timeline, then render them into a vertical video.
 
-## Why ChartFlare?
+Show more than the move. Tell the story behind it.
 
-- **Event-driven:** schedule headlines, price changes and effects independently.
-- **Cinematic camera:** follow the chart and pull back for the full story.
-- **Offline rendering:** export a vertical MP4 from CSV without market API keys.
+| Narrative | Camera | Rhythm |
+| :--- | :--- | :--- |
+| Reveal key events at the right moment | Follow the chart, then pull back for the bigger picture | Time breakthroughs, declines and effects to the beat |
 
-## Try before installing
+## From data to film
 
-[Download the standalone HTML preview](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html), save as `index.html`, and open in your browser. Play, pause or scrub the fictional timeline. This illustrates beat mapping; it is not the full video renderer.
+**CSV data → Events and beats → Animated render → MP4 video**
 
-## Run the demo
+The storyboard above uses a fictional offshore wind index. A typhoon warning appears before the price drops and lightning strikes. Independent timing gives viewers room to follow the story.
 
-Extract the ZIP and open a terminal in the project folder. Use Python 3.10 or later.
+[Try the interactive preview (download HTML)](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [Explore sample data](example.en.csv)
+
+> Save the HTML and open it in a browser to play, pause or scrub the timeline. The preview illustrates timing; the Python renderer produces the full camera motion, effects and audio.
+
+## Quick start
+
+Requires Python 3.10+. Download and extract the project, open a terminal in its folder, and run:
 
 ```sh
 python -m pip install -r requirements.txt
@@ -36,18 +42,29 @@ python preview.py example.en.csv --title "Offshore Wind"
 python market_cinema.py example.en.csv --title "Offshore Wind"
 ```
 
-- **preview.png** shows four frames. The renderer looks for a lift, a burst and a strike, fills gaps with time samples and ends on the overview.
-- **demo.mp4** runs for about 20.6 seconds with synthesized drums, fireworks and thunder. Music is optional. The default is 540 × 960 at 30 fps, with H.264 video and AAC audio.
+Two files are generated:
 
-Rendering works offline after installation. No API keys are needed. Use a new output name with `-o` on subsequent runs. For the Chinese demo, install Microsoft YaHei, PingFang or Noto Sans CJK. Both commands accept `--font` with a local font path.
+| File | Output |
+| --- | --- |
+| `preview.png` | Four key frames for a quick storyboard review |
+| `demo.mp4` | A 20.6-second vertical video with synthesized sound effects |
 
-To reproduce the four Chinese storyboard shots above, specify times in seconds. Each time snaps to the nearest frame.
+Works offline after installation. No API keys required.
+
+## Create your own film
+
+Copy [example.en.csv](example.en.csv) to `story.csv`, enter your own prices, events and beats, then run:
 
 ```sh
-python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
+python market_cinema.py story.csv --title "My Market Story" -o story.mp4
 ```
 
-## Tell your own story
+Customize the music, resolution, frame rate and timing as needed. See the advanced guide for details.
+
+<details>
+<summary><b>Advanced guide · CSV format, music and high-resolution export</b></summary>
+
+### CSV format and timeline
 
 Copy [example.en.csv](example.en.csv) to `story.csv` and save it as UTF-8. Select and verify your own price points and headlines before editing. An event can provide context without implying that it caused the move.
 
@@ -75,7 +92,7 @@ python market_cinema.py story.csv --title "Wind power" --bpm 104 -o story.mp4
 
 Beat 8 arrives at 4 seconds at 120 BPM. The final camera move takes four more beats. Prices use a log scale. Samples are spaced equally regardless of calendar gaps. Bars join successive closes. The top readout shows the latest reached price and the change since the first point.
 
-## Score the film
+### Music and high-resolution export
 
 ```sh
 python market_cinema.py story.csv --title "Wind power" --music song.wav --bpm 104 --offset 0.3 --fx-gain 0.85 --width 1080 --fps 60 -o final.mp4
@@ -85,11 +102,29 @@ Use a track you have permission to use. It plays continuously from the beginning
 
 Choose a width of 540 or 1080, 24/30/60 fps and an effects gain from 0 to 2. Keep the final data point within 15 minutes. Supply your own data and tempo. ChartFlare does not fetch quotes or detect beats.
 
-## Explore the code
+</details>
 
-[Timeline](timeline.py) · [Camera and effects](visuals.py) · [Audio and export](market_cinema.py) · [Production notes in Chinese](SSE-02.md)
+<details>
+<summary><b>Fonts and storyboard reproduction</b></summary>
 
-Run `python -m unittest -v` to test the project. Please use a small fictional CSV when reporting issues.
+```sh
+python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
+```
 
-[MIT License](LICENSE) · The storyboard is generated from the included fictional data.
+To reproduce the Chinese storyboard, use Microsoft YaHei, PingFang or Noto Sans CJK. Both commands accept `--font` with a local font path. Existing output files are preserved; use `-o` to choose a new filename.
 
+</details>
+
+## Project resources
+
+[Production notes (Chinese)](SSE-02.md) · [Changelog](CHANGELOG.md) · [Timeline](timeline.py) · [Camera and effects](visuals.py) · [Audio and export](market_cinema.py)
+
+Run `python -m unittest -v` to execute the tests. Feedback and reproducible issues are welcome.
+
+<div align="center">
+
+If ChartFlare is useful to you, consider giving the project a Star ⭐
+
+[MIT License](LICENSE) · The storyboard uses the included fictional data.
+
+</div>
