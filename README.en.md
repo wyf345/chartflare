@@ -30,7 +30,7 @@ The storyboard above uses a fictional offshore wind index. A typhoon warning app
 
 [Try the interactive preview (download HTML)](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [Explore sample data](example.en.csv)
 
-> Save the HTML and open it in a browser to play, pause or scrub the timeline. The preview illustrates timing; the Python renderer produces the full camera motion, effects and audio.
+> Save the HTML and open it in a browser to play, pause or scrub the timeline. The preview includes the final audio mix. Render with Python for full camera motion and effects.
 
 ## Quick start
 
@@ -122,6 +122,20 @@ python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
 To reproduce the Chinese storyboard, use Microsoft YaHei, PingFang or Noto Sans CJK. Both commands accept `--font` with a local font path. Existing output files are preserved; use `-o` to choose a new filename.
 
 </details>
+
+## Layered sound effects
+
+The downloaded HTML plays the finished **Tideglass** mix with five recorded layers. The four playlist songs are excluded. Python renders synthesize cues offline, including the final zoom. To add your own recordings, place any of these files in `assets/sfx/` beside the project code. Both render commands load them automatically. Check the **Local SFX** line in the terminal. A gain of zero mutes effects.
+
+| Local filename | Pixabay ID | Trigger |
+| --- | --- | --- |
+| kick.mp3 | 455285 | Lift and burst |
+| fireworks.mp3 | 443169 | Light bloom or double burst |
+| electric.mp3 | 386160 | Lightning contact |
+| thunder.mp3 | 464187 | 35 ms after contact |
+| zoom.mp3 | 452953 | Closing pullback |
+
+MP3, WAV and FLAC are supported, including filenames ending in a hyphen and the ID. The standalone WAV exports remain synthetic. Recordings in the demo are subject to the [Pixabay license](https://pixabay.com/service/license-summary/) and are excluded from the code license. Keep local recordings out of commits.
 
 ## Recommended playlist
 
