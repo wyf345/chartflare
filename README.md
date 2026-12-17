@@ -12,70 +12,53 @@
 
 </div>
 
-![Four frames from the ChartFlare Python renderer](storyboard.png)
+**ChartFlare** 把行情 CSV、历史事件和音乐节拍编排成 9∶16 竖屏短片。镜头沿价格折线跟拍，突破时绽放烟花，下挫时落雷，最后拉远看完整段行情。
 
-## 让数据成为故事
+[下载有声演示](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [快速开始](#快速开始) · [导入纳指](#导入纳指) · [分层音效](#分层音效) · [推荐歌单](#推荐歌单)
 
-ChartFlare 是一款开源金融动画生成工具。将行情、重大事件和音乐节拍编排在同一条时间轴上，生成具有电影感的竖屏视频。
+![海风指数分镜，依次展示上涨、突破、雷击和全景](storyboard.png)
 
-不只是展示涨跌，更是讲述涨跌背后的故事。
+**先听一遍。** 下载项目后，用浏览器打开 `docs/index.html`，点 **Play**。在虚构的「海风指数」里，第 10 秒出现“台风逼近，全场停机”，第 11.25 秒价格从 79 跌到 61，闪电和雷声随之落下。把标题和下跌分开两拍多，观众就有时间读完新闻。
 
-| 叙事 | 镜头 | 节奏 |
-| :--- | :--- | :--- |
-| 让关键事件在恰当的时刻出现 | 跟随行情走势，最终拉远呈现全局 | 将突破、下跌与视觉特效、音效编排在节拍上 |
-
-## 从数据到成片
-
-**CSV 行情表 → 事件与节拍 → 动画渲染 → MP4 视频**
-
-上方分镜来自虚构的海上风电指数：台风预警先出现，随后行情下跌、闪电落下。新闻与价格变化可以分别安排，为观众留出理解故事的时间。
-
-[体验动态预览（下载 HTML）](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [查看示例数据](example.csv)
-
-> 将 HTML 保存到本地后，用浏览器打开即可播放、暂停或拖动进度。预览带成片混音，完整镜头运动与粒子特效请看 Python 导出的视频。
+网页用简化图表播放《Tideglass》和五种录音混成的音轨。完整跟拍、粒子和闪电动画请看本地导出的 MP4。想让本地成片也用上这五种录音，见[分层音效](#分层音效)。
 
 ## 快速开始
 
-需要 Python 3.10+。下载并解压项目，在项目目录打开终端，运行：
+安装 Python 3.10 或更高版本，[下载项目 ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip) 并解压。在包含 `starter.py` 的目录打开终端，运行以下两行。
 
 ```sh
 python -m pip install -r requirements.txt
-python preview.py
-python market_cinema.py
+python starter.py
 ```
 
-生成两个文件：
-
-| 文件 | 内容 |
-| --- | --- |
-| `preview.png` | 四帧关键画面，快速检查分镜 |
-| `demo.mp4` | 约 20.6 秒的竖屏动画，内置合成音效 |
-
-安装完成后即可离线运行，无需 API 密钥。
+打开终端打印的 `chartflare-*` 文件夹，播放 **`film.mp4`**。这是一支约 20.6 秒的竖屏短片，默认使用 108 BPM 的《Tideglass》和合成音效。每次运行都会新建文件夹。安装依赖后可离线渲染，无需 API 密钥。
 
 ## 一键生成素材包
 
-安装依赖后运行 `python starter.py`。每次都会新建一个 `chartflare-*` 文件夹，包含带配乐的海风指数短片 `film.mp4` 和四个可单独使用的 WAV 文件。只想试听时运行 `python starter.py --audio-only`。
+同一文件夹还包含配乐 `Tideglass.wav`、轻涨低鼓 `lift.wav`、突破焰火 `burst.wav` 和下挫雷声 `strike.wav`。这四个 WAV 都由代码合成，可单独使用。
 
-| 文件 | 适合的画面 |
-| --- | --- |
-| Tideglass.wav | 108 BPM 连续电子配乐，第 18 拍收掉节奏，第 33 拍进入尾声 |
-| lift.wav | 短促低鼓和小范围火花 |
-| burst.wav | 突破时的重鼓和多次焰火爆响 |
-| strike.wav | 闪电落下时的冲击和低频余响 |
+| 想做什么 | 在项目目录运行 | 输出 |
+| --- | --- | --- |
+| 只生成配乐与音效 | `python starter.py --audio-only` | 新文件夹中的四个 WAV |
+| 快速检查四帧分镜 | `python preview.py` | `preview.png` |
+| 单听音效与画面的配合 | `python market_cinema.py` | 无背景音乐的 `demo.mp4` |
 
-在 CSV 的 `effect` 列填入对应文件名去掉扩展名的部分，就能同时触发内置画面和声音。音效会随节点略有变化。所有声音均由[代码](starter.py)在本地合成。
+## 导入纳指
 
-**用真实指数试做**　从 [FRED 下载纳斯达克综合指数 CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM)，放到项目目录，运行 `python starter.py --nasdaq NASDAQCOM.csv`。也可以指定已有文件路径。
+从 [FRED 下载纳斯达克综合指数 CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM)，保存为项目目录中的 `NASDAQCOM.csv`，然后运行以下命令。
+
+```sh
+python starter.py --nasdaq NASDAQCOM.csv
+```
 
 程序按交易日序号等距选取最多 45 个收盘价，压缩到 33 拍。它只标注幅度至少 2.5% 的较大区间变化，可能漏掉区间内的高低点。生成的 `sampled.csv` 留空新闻栏，方便你核实事件后自行补充。发布前请查看 [NASDAQCOM 来源与使用说明](https://fred.stlouisfed.org/series/NASDAQCOM)。仓库不附带第三方行情文件。
 
 ## 制作自己的作品
 
-复制 [example.csv](example.csv) 为 `story.csv`，填入自己的行情、事件与节拍，随后运行：
+复制 [example.csv](example.csv) 为 `story.csv`，填入自己的行情、事件与节拍，用 UTF-8 保存。以下命令导出带音效的初剪，添加配乐请展开进阶指南。
 
 ```sh
-python market_cinema.py story.csv --title "我的市场故事" -o story.mp4
+python market_cinema.py story.csv --title "我的市场故事" -o first-cut.mp4
 ```
 
 支持自定义音乐、视频分辨率、帧率与节拍。详细参数见下方。
@@ -136,7 +119,7 @@ python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
 
 ## 分层音效
 
-下载上方 HTML，点 **Play** 就能听到《Tideglass》和五层实录音效的成片混音。未使用推荐歌单中的歌曲。Python 默认离线合成音效，包括片尾拉远声。要在自己的视频里叠加同款采样，在项目根目录新建 `assets/sfx/`，按下表放入已获授权的文件。两种渲染命令都会自动加载，终端的 **Local SFX** 会列出加载结果。
+如果终端显示 `Local SFX: none (synthesis only)`，说明当前使用的是合成音效，包含片尾拉远声。要在自己的视频里叠加同款采样，打开项目里的 `assets/sfx/` 目录，按下表放入已获授权的文件。两种渲染命令都会自动加载，终端的 **Local SFX** 会列出加载结果。
 
 | 本地文件名 | Pixabay 编号 | 触发时机 |
 | --- | --- | --- |
