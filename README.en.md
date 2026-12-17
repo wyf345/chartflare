@@ -12,11 +12,13 @@
 
 **ChartFlare** turns a price CSV, headlines and musical beats into a vertical 9:16 film. The camera follows the price line through rallies and selloffs, then pulls back to reveal the full history.
 
-[Download audio demo](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [Quick start](#quick-start) · [Import Nasdaq data](#import-nasdaq-data) · [Layered sound effects](#layered-sound-effects) · [Recommended playlist](#recommended-playlist)
+[Download ZIP with audio demo](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip) · [Quick start](#quick-start) · [Import Nasdaq data](#import-nasdaq-data) · [Layered sound effects](#layered-sound-effects) · [Recommended playlist](#recommended-playlist)
 
 ![Four frames showing a rise, breakout, lightning strike and closing wide shot](storyboard.png)
 
-**Listen first.** Open `docs/index.html` in a browser and press **Play**. In the fictional offshore wind story, a typhoon shuts down the turbines at 10 seconds. At 11.25 seconds the index falls from 79 to 61 and thunder hits. The gap gives viewers time to read the headline.
+**Listen first.** Extract the ZIP, open `chartflare-main/docs/index.html` in your browser and press **Play**. No Python installation is needed.
+
+ In the fictional offshore wind story, a typhoon shuts down the turbines at 10 seconds. At 11.25 seconds the index falls from 79 to 61 and thunder hits. The gap gives viewers time to read the headline.
 
 The web demo pairs a simplified chart with a finished mix of *Tideglass* and five recorded effects. Render an MP4 for full camera motion, particles and lightning. See [Layered sound effects](#layered-sound-effects) to add the same recordings locally.
 
