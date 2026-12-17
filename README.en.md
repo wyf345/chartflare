@@ -51,6 +51,14 @@ Two files are generated:
 
 Works offline after installation. No API keys required.
 
+## Generate a starter pack
+
+Run `python starter.py` after installation. Each new `chartflare-*` folder contains a scored fictional film and four reusable WAVs. Use `python starter.py --audio-only` to skip video encoding.
+
+[Tideglass and the cues](starter.py) are synthesized locally. The continuous 108 BPM score thins out at beat 18 and resolves at beat 33. Use `lift` for a low drum and sparks, `burst` for fireworks or `strike` for lightning and thunder in the CSV effect column. Each cue is also exported separately.
+
+For real data, [download NASDAQCOM.csv](https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM) and run `python starter.py --nasdaq NASDAQCOM.csv`. Up to 45 closes are sampled evenly by observation number over 33 beats. Only selected interval moves of at least 2.5% receive effects. Sampling can omit extremes. Add verified headlines to the resulting `sampled.csv` yourself. Review [source and usage notes](https://fred.stlouisfed.org/series/NASDAQCOM) before publishing. Third-party prices are not bundled.
+
 ## Create your own film
 
 Copy [example.en.csv](example.en.csv) to `story.csv`, enter your own prices, events and beats, then run:
