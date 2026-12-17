@@ -47,16 +47,74 @@ def effects(track):
                 cue += .095*air*(u>0)*np.exp(-22*u)
             for start in rng.uniform(.1, .7, 32 if big else 9):
                 j = round(start*RATE)
-                cue[j:j+520] += air[j:j+520]*np.linspace(.061, 0, 520)
-        cue *= np.minimum(t/.002, 1)*np.minimum((2-t)/.07, 1)
+                cue[j:j+520] += air[j:j+520]*np.linspace(.095, 0, 520)
+        cue *= 1.27 * np.minimum(t/.002, 1)*np.minimum((2-t)/.07, 1)
         yield round(sec*RATE), cue.astype("float32")
+
+
+def soundtrack(track):
+    """Layer optional local recordings over the procedural cues."""
+    folder = Path(__file__).resolve().parent / "assets" / "sfx"
+    bank = {}
+    for key, number in zip(("kick", "fireworks", "thunder", "electric", "zoom"),
+                           (455285, 443169, 464187, 386160, 452953)):
+        for path in sorted(folder.glob("*")):
+            if path.suffix.lower() not in (".mp3", ".wav", ".flac"):
+                continue
+            if path.stem != key and not path.stem.endswith("-" + str(number)):
+                continue
+            chunks = []
+            count = 0
+            for data in music_stream(path):
+                chunks.append(data.mean(axis=0))
+                count += data.shape[1]
+                if count >= RATE * 5:
+                    break
+            if chunks:
+                wave = np.concatenate(chunks)
+                active = np.flatnonzero(abs(wave) > .045 * abs(wave).max())
+                if active.size:
+                    wave = wave[max(0, active[0]-96):]
+                    bank[key] = wave / max(.001, abs(wave).max())
+            break
+    print("Local SFX:", ", ".join(bank) or "none (synthesis only)")
+
+    def layer(dst, key, delay, gain, rate=1):
+        if key not in bank:
+            return
+        src = bank[key]
+        out = dst[round(delay*RATE):][:int(len(src)/rate)]
+        pos = np.arange(len(out))
+        env = np.minimum(1, np.minimum(pos/96, (len(out)-pos)/4800))
+        out += gain * env * np.interp(pos*rate, np.arange(len(src)), src)
+
+    for (start, cue), (_, kind, idx) in zip(effects(track), track.hits):
+        if kind == "strike":
+            layer(cue, "electric", 0, .58)
+            layer(cue, "thunder", .035, .78)
+        else:
+            big = kind == "burst"
+            layer(cue, "kick", 0, .72 if big else .48, .94 if big else 1.06)
+            layer(cue, "fireworks", .055, .68 if big else .23)
+            if big:
+                layer(cue, "fireworks", .24, .37, 1.15)
+        yield start, cue
+
+    t = np.arange(round(3.6*track.beat*RATE))/RATE
+    u = t/(3.6*track.beat)
+    noise = np.random.default_rng(41).normal(size=len(t))
+    sweep = np.convolve(noise, np.hanning(64), mode="same") * .022
+    sweep += .13*np.sin(2*np.pi*t*(165-58*u))
+    tail = sweep * np.sin(np.pi*u)**2
+    layer(tail, "zoom", 0, .47)
+    yield round((track.times[-1]+.4*track.beat)*RATE), tail.astype("float32")
 
 
 def encode(out, view, music=None, fx_gain=1.0):
     track = view.tl
     size = RATE//track.fps
     active = []
-    upcoming = iter(effects(track))
+    upcoming = iter(soundtrack(track))
     pending = next(upcoming, None)
     song = music_stream(music) if music else iter(())
     buffer = np.zeros((2, 0), dtype="float32")
