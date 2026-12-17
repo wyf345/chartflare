@@ -134,6 +134,19 @@ python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
 
 </details>
 
+## 推荐歌单
+
+第一次做连续上涨的行情，建议先试 **SLAVA FUNK!**。先听出一段完整的高潮，把几次突破依次放在重拍上，最强的一次留给最后。短暂回调时让音乐继续走，镜头跟住大趋势。
+
+| 曲名 | 艺人 | 推荐用法 |
+| --- | --- | --- |
+| SLAVA FUNK! | MVSTERIOUS, Hxmr, yngastrobeatz, EVO | 连续突破，逐次加强鼓声和烟花 |
+| SLOW MOTION (CASTLE. Remix) | Jonah Marais, Castle. | 长周期叙事，给开场和转折留出读标题的时间 |
+| DOMAIN | CHASHKAKEFIRA, DJ PXRPLE, DJ YHR | 危机段落，先出事件标题，等价格急跌时再落雷 |
+| BRODYAGA FUNK | Eternxlkz | 快速反弹，把第一波强劲回升对到重拍 |
+
+**歌曲请自行获取并确认使用授权。** 仓库只列曲名和艺人，不提供这些歌曲的音频或下载链接。建议一条短片用一首歌，按手头版本实测 BPM 和首拍偏移。
+
 ## 项目信息
 
 [制作方法](SSE-02.md) · [更新日志](CHANGELOG.md) · [时间轴](timeline.py) · [镜头与特效](visuals.py) · [音频与导出](market_cinema.py)
