@@ -53,6 +53,23 @@ python market_cinema.py
 
 安装完成后即可离线运行，无需 API 密钥。
 
+## 一键生成素材包
+
+安装依赖后运行 `python starter.py`。每次都会新建一个 `chartflare-*` 文件夹，包含带配乐的海风指数短片 `film.mp4` 和四个可单独使用的 WAV 文件。只想试听时运行 `python starter.py --audio-only`。
+
+| 文件 | 适合的画面 |
+| --- | --- |
+| Tideglass.wav | 108 BPM 连续电子配乐，第 18 拍收掉节奏，第 33 拍进入尾声 |
+| lift.wav | 短促低鼓和小范围火花 |
+| burst.wav | 突破时的重鼓和多次焰火爆响 |
+| strike.wav | 闪电落下时的冲击和低频余响 |
+
+在 CSV 的 `effect` 列填入对应文件名去掉扩展名的部分，就能同时触发内置画面和声音。音效会随节点略有变化。所有声音均由[代码](starter.py)在本地合成。
+
+**用真实指数试做**　从 [FRED 下载纳斯达克综合指数 CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM)，放到项目目录，运行 `python starter.py --nasdaq NASDAQCOM.csv`。也可以指定已有文件路径。
+
+程序按交易日序号等距选取最多 45 个收盘价，压缩到 33 拍。它只标注幅度至少 2.5% 的较大区间变化，可能漏掉区间内的高低点。生成的 `sampled.csv` 留空新闻栏，方便你核实事件后自行补充。发布前请查看 [NASDAQCOM 来源与使用说明](https://fred.stlouisfed.org/series/NASDAQCOM)。仓库不附带第三方行情文件。
+
 ## 制作自己的作品
 
 复制 [example.csv](example.csv) 为 `story.csv`，填入自己的行情、事件与节拍，随后运行：
