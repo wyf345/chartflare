@@ -32,7 +32,7 @@ ChartFlare 是一款开源金融动画生成工具。将行情、重大事件和
 
 [体验动态预览（下载 HTML）](https://raw.githubusercontent.com/wyf345/chartflare/main/docs/index.html) · [查看示例数据](example.csv)
 
-> 将 HTML 保存到本地后，用浏览器打开即可播放、暂停或拖动进度。此预览仅展示时间轴；完整的镜头运动、特效和声音由 Python 渲染器生成。
+> 将 HTML 保存到本地后，用浏览器打开即可播放、暂停或拖动进度。预览带成片混音，完整镜头运动与粒子特效请看 Python 导出的视频。
 
 ## 快速开始
 
@@ -133,6 +133,20 @@ python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
 支持 Windows 微软雅黑、macOS 苹方与 Linux Noto Sans CJK 常见安装路径。可通过 `--font` 指定本机字体。原项目已在 Windows + Python 3.10 实测。已有文件不会被覆盖，可用 `-o` 指定新文件名。
 
 </details>
+
+## 分层音效
+
+下载上方 HTML，点 **Play** 就能听到《Tideglass》和五层实录音效的成片混音。未使用推荐歌单中的歌曲。Python 默认离线合成音效，包括片尾拉远声。要在自己的视频里叠加同款采样，在项目根目录新建 `assets/sfx/`，按下表放入已获授权的文件。两种渲染命令都会自动加载，终端的 **Local SFX** 会列出加载结果。
+
+| 本地文件名 | Pixabay 编号 | 触发时机 |
+| --- | --- | --- |
+| kick.mp3 | 455285 | 上涨落点，突破时加重闷鼓 |
+| fireworks.mp3 | 443169 | 轻涨一层，突破时两次绽放 |
+| electric.mp3 | 386160 | 闪电击中折线 |
+| thunder.mp3 | 464187 | 电击后 35 毫秒接雷声 |
+| zoom.mp3 | 452953 | 片尾镜头拉远 |
+
+支持 MP3、WAV 和 FLAC，也能识别以短横线加编号结尾的原文件名。独立导出的 WAV 仍为合成音效。示例中的录音遵循 [Pixabay 许可](https://pixabay.com/service/license-summary/)，不包含在代码的 MIT 许可中。请勿提交本地原始录音。
 
 ## 推荐歌单
 
