@@ -123,6 +123,19 @@ To reproduce the Chinese storyboard, use Microsoft YaHei, PingFang or Noto Sans 
 
 </details>
 
+## Recommended playlist
+
+For a sustained rally, try **SLAVA FUNK!** first. Pick one continuous build, place successive breakouts on strong beats and save the biggest hit for last. Let the track play through brief pullbacks.
+
+| Track | Artists | Editing idea |
+| --- | --- | --- |
+| SLAVA FUNK! | MVSTERIOUS, Hxmr, yngastrobeatz, EVO | Build up the drums and fireworks with each breakout |
+| SLOW MOTION (CASTLE. Remix) | Jonah Marais, Castle. | Give viewers time to read each turning point in a long history |
+| DOMAIN | CHASHKAKEFIRA, DJ PXRPLE, DJ YHR | Reveal the headline first and hold the lightning for the drop |
+| BRODYAGA FUNK | Eternxlkz | Land the first strong rebound on a downbeat |
+
+**Source the music yourself and check permissions for your intended use.** No audio or download links for these tracks are included. Try one song per film and measure BPM and first-beat offset on your copy.
+
 ## Project resources
 
 [Production notes (Chinese)](SSE-02.md) · [Changelog](CHANGELOG.md) · [Timeline](timeline.py) · [Camera and effects](visuals.py) · [Audio and export](market_cinema.py)
