@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — Cinematic Storytelling · 2026-12-19
+
+- Added SSE-03 in Chinese and English. The island power example uses fictional data, original synthesized music and a bilingual script.
+- Added optional JSON prologues with a timed rewind, an overview camera, a landing row, a moving marker and a separate sweep cue.
+- Added chapter and supporting text columns. The new linear scale handles signed prices, a zero reference and differences in price units.
+- Preserved the default logarithmic CSV path and the original SSE-02 guide. Added tests for signed quotes, ordering, invalid plans and audio boundaries.
+
+### Included from the preview builds
 
 - Refined bilingual project landing pages and introduced a compact visual identity.
 - Added a standalone interactive timeline preview using the existing fictional example.

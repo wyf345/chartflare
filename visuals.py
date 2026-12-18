@@ -124,6 +124,24 @@ class Renderer:
         for sy in range(158, 793, 89):
             cv.line(img, (0, sy*scale), (self.width, sy*scale), (27, 20, 19), 1)
         active = [(t-mark, kind, idx) for mark, kind, idx in tl.hits if -.1 <= t-mark <= 1]
+        opening = tl.opening
+        reverse = opening and opening["reverse_at"] <= t < opening["resume_at"]
+        if reverse:
+            active = []
+            # A dim continuation and a warm tracking head make time direction legible.
+            idx = np.arange(math.floor(pos)+1, opening["end"]+1)
+            if len(idx):
+                path = np.rint(np.c_[cx+step*idx, cy+zoom*tl.z[idx]]*size).astype(np.int32)
+                u = (t-opening["reverse_at"])/(opening["resume_at"]-opening["reverse_at"])
+                strength = float(ease(u*5)*ease((.88-u)*5))
+                cv.polylines(img, [path], False, tuple(round(k*strength) for k in (130,95,54)),
+                             2*scale, cv.LINE_AA)
+        if tl.linear and 86 < cy < 332:
+            level = round(cy*size)
+            for x0 in range(0,self.width,15*scale):
+                cv.line(img,(x0,level),(x0+9*scale,level),(58,156,213),scale)
+            cv.putText(img,"0",(14*scale,level-6*scale),cv.FONT_HERSHEY_SIMPLEX,
+                       .62*scale,(96,210,255),scale*2,cv.LINE_AA)
         tip = np.rint([tl.x[f]*size, tl.y[f]*size]).astype(int)
         first = max(0, math.floor(-cx/step)-1)
         tip_color = UP[-1]
@@ -155,6 +173,9 @@ class Renderer:
                 cv.line(ink, prev, point, glow, 2*scale, cv.LINE_AA)
                 cv.line(ink, prev, point, tip_color, scale, cv.LINE_AA)
             prev = point
+        if reverse:
+            tip_color = (105, 225, 255)
+            cv.circle(ink, tip, 11*scale, (52, 159, 235), 2*scale, cv.LINE_AA)
         cv.circle(ink, tip, 4*scale, tip_color, -1, cv.LINE_AA)
         bloom(img, ink)
         if active:
@@ -165,7 +186,7 @@ class Renderer:
                     continue
                 if age < 0 or any(k == "strike" and -.1 < a < age for a, k, _ in active):
                     continue
-                anchor = round(tl.times[idx]*tl.fps)
+                anchor = round((t-age)*tl.fps)
                 origin = np.array([tl.x[anchor], tl.y[anchor]])*size
                 if age < .24:
                     a = 1-age/.24
@@ -194,21 +215,37 @@ class Renderer:
                 h -= 1
             draw.text((x*scale, y*scale), label, fill=color, font=font(self.font_path, h*scale), anchor=align)
 
-        change = 100*(item.close/data[0].close-1)
+        opening = tl.opening
+        prologue = opening and t < opening["resume_at"]
+        rewind = prologue and t >= opening["reverse_at"]
+        reference = data[opening["land"] if opening else 0].close
+        delta = item.close-reference
+        label = f"{delta:+,.2f}" if tl.linear else f"{100*delta/reference:+.2f}%"
         text(26, 26, self.title, 23, "#f1f3fa", 328)
-        text(512, 31, item.day.strftime("%Y.%m.%d"), 17, muted, 151, "rt")
-        text(24, 66, f"{item.close:,.2f}", 50, "#ff445d" if item.close>=data[max(0,i-1)].close else "#14e78c", 294)
-        text(512, 70, "FROM START", 13, muted, 150, "rt")
-        text(512, 94, f"{change:+.2f}%", 23, gold, 174, "rt")
-        current = [(s, word) for s, word in tl.news if t>=s]
-        if current:
-            start, label = current[-1]
-            progress = float(ease((t-start)/.22))
-            alpha = int(255*progress)
-            text(26, 732, f"{data[0].day.year}   /   {item.day.year}", 15, gold, 400)
-            text(26, 774+round(12*(1-progress)), label, 33, (248,249,252,alpha), 488)
+        if rewind:
+            text(26, 72, opening["back"], 32, gold, 478)
+        else:
+            text(512, 31, item.day.strftime("%Y.%m.%d"), 17, muted, 151, "rt")
+            color = "#ff445d" if item.close >= data[max(0,i-1)].close else "#14e78c"
+            text(24, 66, f"{item.close:,.2f}", 50, color, 294)
+            if not prologue:
+                text(512, 70, "DELTA" if tl.linear else "FROM START", 13, muted, 150, "rt")
+                text(512, 94, label, 23, gold, 174, "rt")
+        chapter = next((ch for row,ch in reversed(tl.chapters) if row <= i), None)
+        if prologue:
+            text(26, 732, "REWIND" if rewind else "PROLOGUE", 15, gold, 480)
+            text(26, 774, opening["hook"], 33, "#f8f9fc", 488)
+        else:
+            text(26, 732, chapter or f"{data[0].day.year}   /   {item.day.year}", 17, gold, 480)
+            row = next((r for r in reversed(tl.details) if r <= i and
+                        (not opening or r >= opening["land"])), None)
+            if row is not None:
+                progress = float(ease((t-tl.times[row])/.22))
+                alpha = int(255*progress)
+                text(26, 774+round(12*(1-progress)), data[row].event, 33, (248,249,252,alpha), 488)
+                text(26, 836, tl.details[row], 22, (187,206,224,alpha), 488)
         text(26, 894, "ChartFlare", 14, muted, 250)
-        text(512, 894, "LOG   /   SSE-02", 14, muted, 200, "rt")
+        text(512, 894, ("LINEAR" if tl.linear else "LOG") + "   /   SSE-03", 14, muted, 200, "rt")
         draw.line((26*scale,930*scale,514*scale,930*scale),fill="#293745",width=2*scale)
         draw.line((26*scale,930*scale,(26+488*t/tl.duration)*scale,930*scale),fill=gold,width=2*scale)
         return np.asarray(pic)

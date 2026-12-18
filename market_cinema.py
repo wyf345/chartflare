@@ -88,6 +88,16 @@ def soundtrack(track):
         env = np.minimum(1, np.minimum(pos/96, (len(out)-pos)/4800))
         out += gain * env * np.interp(pos*rate, np.arange(len(src)), src)
 
+    opening = track.opening
+    def sweep():
+        length = round((opening["resume_at"] - opening["reverse_at"])*RATE)
+        u = np.arange(length) / length
+        a = np.random.default_rng(87).normal(size=length)
+        a = np.convolve(a, np.hanning(40)/4, mode="same")
+        sound = .08*a + .11*np.sin(2*np.pi*u*length/RATE*(600-257*u))
+        return round(opening["reverse_at"]*RATE), (sound*np.sin(np.pi*u)**2).astype("float32")
+
+    inserted = False
     for (start, cue), (_, kind, idx) in zip(effects(track), track.hits):
         if kind == "strike":
             layer(cue, "electric", 0, .58)
@@ -98,7 +108,19 @@ def soundtrack(track):
             layer(cue, "fireworks", .055, .68 if big else .23)
             if big:
                 layer(cue, "fireworks", .24, .37, 1.15)
-        yield start, cue
+        if opening and start < opening["reverse_at"]*RATE:
+            # Cut the prologue tail before the rewind. The backing track keeps playing.
+            cue = cue[:max(0, round(opening["reverse_at"]*RATE)-start)]
+            fade = min(len(cue), RATE//14)
+            if fade:
+                cue[-fade:] *= np.linspace(1.,0.,fade)
+        elif opening and not inserted:
+            yield sweep()
+            inserted = True
+        if len(cue):
+            yield start, cue
+    if opening and not inserted:
+        yield sweep()
 
     t = np.arange(round(3.6*track.beat*RATE))/RATE
     u = t/(3.6*track.beat)
@@ -164,7 +186,7 @@ def encode(out, view, music=None, fx_gain=1.0):
 
 
 def render(csv_path, output, title, bpm=108, fps=30, offset=0.0, width=540,
-           music=None, font=None, fx_gain=1.0):
+           music=None, font=None, fx_gain=1.0, linear=False, opening=None):
     if output.suffix.lower() != ".mp4":
         raise ValueError("输出文件应为 .mp4")
     if output.exists():
@@ -173,7 +195,8 @@ def render(csv_path, output, title, bpm=108, fps=30, offset=0.0, width=540,
         raise ValueError("标题需 1–34 字，效果声音量范围 0–2")
     if width not in (540,1080):
         raise ValueError("支持宽度 540 或 1080")
-    track = Timeline(read_points(csv_path), bpm, fps, offset)
+    track = Timeline(read_points(csv_path, linear=linear), bpm, fps, offset,
+                     linear=linear, opening=opening)
     view = Renderer(track, title, font_file(font), width)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as folder:
@@ -200,6 +223,8 @@ def main():
     parser.add_argument("--offset", type=float, default=0)
     parser.add_argument("--fx-gain", type=float, default=1)
     parser.add_argument("--width", type=int, choices=[540,1080], default=540)
+    parser.add_argument("--linear", action="store_true", help="Linear axis with zero and signed prices")
+    parser.add_argument("--opening", type=Path, help="JSON prologue, rewind and landing plan")
     args = parser.parse_args()
     example = Path(__file__).with_name("example.csv")
     source = args.csv or example
@@ -208,11 +233,10 @@ def main():
         title = "海风指数 · 虚构示例"
     try:
         render(source, args.output, title, args.bpm, args.fps, args.offset,
-               args.width, args.music, args.font, args.fx_gain)
+               args.width, args.music, args.font, args.fx_gain, args.linear, args.opening)
     except (ValueError, OSError, RuntimeError) as err:
         parser.error(str(err))
 
 
 if __name__ == "__main__":
     main()
-

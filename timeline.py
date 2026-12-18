@@ -19,9 +19,11 @@ class Point:
     beat: float
     event: str
     effect: str
+    chapter: str = ""
+    detail: str = ""
 
 
-def read_points(path: Path) -> list[Point]:
+def read_points(path: Path, *, linear=False) -> list[Point]:
     """Read an authored, already sampled timeline. Never silently sort or resample it."""
     points = []
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -45,7 +47,9 @@ def read_points(path: Path) -> list[Point]:
                 event = cell("event")
                 if not all(map(math.isfinite, [low, high, close, beat])):
                     raise ValueError("报价和拍号必须为有限数值")
-                if not 0 < low <= close <= high:
+                if not low <= close <= high:
+                    raise ValueError("要求 low ≤ close ≤ high")
+                if not linear and low <= 0:
                     raise ValueError("要求 0 < low ≤ close ≤ high")
                 if not points and (beat != 0 or effect):
                     raise ValueError("首行必须从第 0 拍开始，且不加效果")
@@ -61,7 +65,10 @@ def read_points(path: Path) -> list[Point]:
                         raise ValueError("上涨效果只能标在上涨段")
                 if len(event) > 34:
                     raise ValueError("请将事件标题缩短到 34 字以内")
-                points.append(Point(day, close, low, high, beat, event, effect))
+                chapter, detail = cell("chapter"), cell("detail")
+                if len(chapter) > 24 or len(detail) > 60 or (detail and not event):
+                    raise ValueError("章节最多 24 字，说明最多 60 字且须配标题")
+                points.append(Point(day, close, low, high, beat, event, effect, chapter, detail))
             except ValueError as exc:
                 raise ValueError(f"CSV 第 {line} 行 · {exc}") from exc
     if len(points) < 2:
@@ -75,7 +82,7 @@ def ease(x):
 
 
 class Timeline:
-    def __init__(self, data, bpm=108, fps=30, offset=0.0):
+    def __init__(self, data, bpm=108, fps=30, offset=0.0, *, linear=False, opening=None):
         if not 20 <= bpm <= 300 or fps not in (24, 30, 60) or not 0 <= offset <= 60:
             raise ValueError("BPM 20–300，帧率 24/30/60，首拍偏移 0–60 秒")
         self.data = data
@@ -88,8 +95,24 @@ class Timeline:
             raise ValueError("相邻节点不足一帧，请减少采样或拉开拍号")
         self.frames = math.ceil((self.times[-1] + 4 * self.beat) * fps)
         self.duration = self.frames / fps
-        self.z = -np.log([p.close for p in data])
-        self.ranges = -np.log([[p.low, p.high] for p in data])
+        self.linear = linear
+        self.opening = None
+        self.chapters = []
+        self.details = {}
+        for i, point in enumerate(data):
+            if point.chapter:
+                self.chapters.append((i, point.chapter))
+            if point.event:
+                self.details[i] = point.detail
+        transform = np.asarray if linear else np.log
+        self.z = -transform([p.close for p in data])
+        self.ranges = -transform([[p.low, p.high] for p in data])
+        if not np.isfinite(self.ranges).all():
+            raise ValueError("Invalid price scale")
+        span = float(np.ptp(self.ranges))
+        if not math.isfinite(span):
+            raise ValueError("Price range too wide")
+        minimum = max(span * .07, 1e-9) if linear else .085
         self.hits = [(self.times[i], p.effect, i) for i, p in enumerate(data) if p.effect]
         self.news = [(self.times[i], p.event) for i, p in enumerate(data) if p.event]
 
@@ -111,19 +134,22 @@ class Timeline:
             if k:
                 center[k] = center[k-1] + (value - center[k-1]) * (1 - math.exp(-4 / fps))
             left, right = max(0, k - 2 * fps), k + fps // 3 + 1
-            radius[k] = max(.085, np.max(np.abs(self.tip[left:right] - center[k])))
+            radius[k] = max(minimum, np.max(np.abs(self.tip[left:right] - center[k])))
         kernel = np.hanning(fps * 2 + 1)
         size = np.convolve(np.pad(radius, fps, mode="edge"), kernel/kernel.sum(), mode="valid")
         overview = ease((times - self.times[-1] - .4*self.beat) / (2.6*self.beat))
-        wide = max(float(np.ptp(self.ranges)), .08)
+        wide = max(span, minimum if linear else .08)
         anchor = (1-overview)*center + overview*(self.ranges.min()+self.ranges.max())/2
         self.scale = (1-overview)*93/np.maximum(size, np.abs(center-self.tip)*.97) + overview*187/wide
         self.step = (1-overview)*12 + overview*229/(len(data)-1)
         self.x = (1-overview)*(101+49*ease(self.pos/6)) + overview*249
         self.y = 212 + self.scale*(self.tip-anchor)
 
+        if opening:
+            from direction import prepend
+            prepend(self, opening, offset)
+
     def camera(self, frame):
         pos, x, y = self.pos[frame], self.x[frame], self.y[frame]
         dx, dy = self.step[frame], self.scale[frame]
         return pos, x-pos*dx, y-self.tip[frame]*dy, dx, dy
-

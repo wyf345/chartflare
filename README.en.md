@@ -4,7 +4,7 @@
 
 **Turn market history into cinematic motion.**
 
-[简体中文](README.md) · [English](README.en.md) · [SSE-02](SSE-02.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
+[简体中文](README.md) · [English](README.en.md) · [SSE-03](SSE-03.en.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![MIT License](https://img.shields.io/badge/License-MIT-2ea44f) ![Offline](https://img.shields.io/badge/Rendering-Offline-475569)
 
@@ -32,6 +32,23 @@ python starter.py
 ```
 
 Play **`film.mp4`** in the new `chartflare-*` folder printed in the terminal. The 20.6-second demo uses Chinese captions, the 108 BPM *Tideglass* score and synthesized effects by default. Each run creates a fresh folder. Rendering works offline after installation with no API key.
+
+## Start at the turning point
+
+Why would a power producer pay to sell electricity? A fictional island market drops below zero. Rewind to the wind farm launch, then follow a factory closure, a cable outage and the return of exports.
+
+![Four rendered frames showing the prologue, rewind, wind farm and negative price](examples/island-en.jpg)
+
+After installing the dependencies above, run `python cinema_demo.py --en` to render a 21-second scored film to `island.en.mp4`. Omit `--en` for Chinese. For a custom cut, start with the effects-only command below and optionally add your own music.
+
+```bash
+python market_cinema.py examples/island.en.csv --linear --opening examples/island.en.json --bpm 108 --title "Island power / fictional" -o my-cut.mp4
+```
+
+- In the [CSV](examples/island.en.csv), `chapter` persists until replaced. `event` and its optional `detail` form a title and supporting line. Limits are 24, 34 and 60 characters. Pair chapter changes with a new event to replace the previous title. Dates and beats must increase.
+- The [opening plan](examples/island.en.json) counts data rows from zero, excluding the header. Play `start` through `end` in `beats` beats. Travel back to `land` over `rewind` beats, then play forward. Use 0 ≤ land ≤ start < end, 1–128 beats per section, and 1–38 characters each for `hook` and `back`. Name the actual destination in back. Quotes disappear during rewind. A moving light and separate sound cue signal the change in direction. Omit --opening for a chronological cut.
+- Positive prices use a logarithmic axis by default. `--linear` accepts signed prices, marks zero when in view and shows the absolute price difference from the main story's opening row. Identify contract changes. Use one scale per film.
+- These options apply to the Python film renderer. The web player and original storyboard tool preview the base example. Check the entire score after changing the opening. See [SSE-03](SSE-03.en.md).
 
 ## Generate a starter pack
 
@@ -81,7 +98,7 @@ date,close,low,high,beat,event,effect
 | Column | Meaning |
 | --- | --- |
 | date | Increasing YYYY-MM-DD dates |
-| close | Positive price in consistent units, adjusted on the same basis |
+| close | Positive by default, in consistent units, adjusted on the same basis |
 | beat | Increasing beat numbers starting at zero. Fractions are welcome |
 | low / high | Optional interval extremes. Each defaults to close |
 | event | Optional headline of up to 34 characters. Stays until the next headline |
@@ -92,7 +109,7 @@ python preview.py story.csv --title "Wind power" --bpm 104 -o story.png
 python market_cinema.py story.csv --title "Wind power" --bpm 104 -o story.mp4
 ```
 
-Beat 8 arrives at 4 seconds at 120 BPM. The final camera move takes four more beats. Prices use a log scale. Samples are spaced equally regardless of calendar gaps. Bars join successive closes. The top readout shows the latest reached price and the change since the first point.
+Beat 8 arrives at 4 seconds at 120 BPM. The final camera move takes four more beats. By default, prices use a log scale. Samples are spaced equally regardless of calendar gaps. Bars join successive closes. The top readout shows the latest reached price and the change since the first point.
 
 ### Music and high-resolution export
 
@@ -146,7 +163,7 @@ For a sustained rally, try **SLAVA FUNK!** first. Pick one continuous build, pla
 
 ## Project resources
 
-[Production notes (Chinese)](SSE-02.md) · [Changelog](CHANGELOG.md) · [Timeline](timeline.py) · [Camera and effects](visuals.py) · [Audio and export](market_cinema.py)
+[Previous standard (Chinese)](SSE-02.md) · [Changelog](CHANGELOG.md) · [Timeline](timeline.py) · [Camera and effects](visuals.py) · [Audio and export](market_cinema.py)
 
 Run `python -m unittest -v` to execute the tests. Feedback and reproducible issues are welcome.
 

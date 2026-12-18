@@ -6,7 +6,7 @@
 
 让金融历史拥有电影般的表现力。
 
-[简体中文](README.md) · [English](README.en.md) · [SSE-02](SSE-02.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
+[简体中文](README.md) · [English](README.en.md) · [SSE-03](SSE-03.md) · [Download ZIP](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![MIT License](https://img.shields.io/badge/License-MIT-2ea44f) ![Offline](https://img.shields.io/badge/Rendering-Offline-475569)
 
@@ -34,6 +34,23 @@ python starter.py
 ```
 
 打开终端打印的 `chartflare-*` 文件夹，播放 **`film.mp4`**。这是一支约 20.6 秒的竖屏短片，默认使用 108 BPM 的《Tideglass》和合成音效。每次运行都会新建文件夹。安装依赖后可离线渲染，无需 API 密钥。
+
+## 先看结果，再倒回起点
+
+在一座虚构海岛上，发电厂忽然要倒贴钱卖电。镜头先掠过负电价，再沿原路退回风场并网的那天。跟着工厂停产、电缆检修和恢复送电三个节点，看看电价怎样穿过零线。
+
+![海岛电价示例的序幕、倒放、并网和负电价](examples/island-zh.jpg)
+
+按上方步骤安装依赖后，执行 `python cinema_demo.py`，约 21 秒的有声短片会写入 `island.mp4`。内含合成配乐与音效。生成英文示例可加 `--en`。需要自定义曲目、帧率或分辨率时，从下面的纯效果声命令开始。
+
+```bash
+python market_cinema.py examples/island.csv --linear --opening examples/island.json --bpm 108 --title "海岛电价 · 虚构示例" -o my-cut.mp4
+```
+
+- [CSV 示例](examples/island.csv) 的 `chapter` 会保留到下一章。`event` 是主标题，`detail` 是同一行的说明。章节、标题、说明分别最多 24、34、60 个字符，建议先缩短并试读。换章时同时填写新标题，避免延续上一条。日期和拍号始终递增。
+- [序幕配置](examples/island.json) 的数据行从 0 数起，表头不计。先从 `start` 播至 `end`，占用 `beats` 拍，再用 `rewind` 拍倒回 `land`，从那里开始正文。要求 0 ≤ land ≤ start < end。两段各 1–128 拍，`hook` 和 `back` 各 1–38 字。倒放期间隐藏报价，用移动光点和回卷声提示方向。把真实日期写入 back。删除 --opening 即恢复顺叙。
+- 默认使用正数对数轴。`--linear` 支持零及负价，标明可见范围内的零线，右侧显示相对正文起点的绝对价差。切换交割月须单独说明。一次运行使用一种坐标。严禁为效果篡改报价。
+- 新版功能适用于 Python 成片导出。网页试听和原分镜预览仍用于基础示例。更换开场后应重新试听整段音乐。详见 [SSE-03](SSE-03.md)。
 
 ## 一键生成素材包
 
@@ -83,7 +100,7 @@ date,close,low,high,beat,event,effect
 | 字段 | 含义 |
 | --- | --- |
 | date | 日期 YYYY-MM-DD，严格递增 |
-| close | 正数收盘价，全片统一单位与复权口径 |
+| close | 默认正数收盘价，全片统一单位与复权口径 |
 | beat | 端点到达这一行的拍号，从 0 开始，允许小数 |
 | low / high | 可选，采样区间真实最低与最高。空值用收盘价代替 |
 | event | 可选，最多 34 字，抵达本行时出现并保留至下一条事件 |
@@ -94,7 +111,7 @@ python preview.py story.csv --title "海风计划" --bpm 104 -o story.png
 python market_cinema.py story.csv --title "海风计划" --bpm 104 -o story.mp4
 ```
 
-拍号决定时间。第 8 拍在 120 BPM 下对应第 4 秒。用 `--offset 0.3` 将首拍放在音乐开始后 0.3 秒。末尾留四拍拉远。价格纵轴采用对数坐标，横向每个采样点等距，画面中的柱连接前后收盘价。顶部显示最近已抵达的报价，右侧为相对首点的变化。
+拍号决定时间。第 8 拍在 120 BPM 下对应第 4 秒。用 `--offset 0.3` 将首拍放在音乐开始后 0.3 秒。末尾留四拍拉远。默认模式下，价格纵轴采用对数坐标，横向每个采样点等距，画面中的柱连接前后收盘价。顶部显示最近已抵达的报价，右侧为相对首点的变化。
 
 ### 音乐与高清导出
 
@@ -148,7 +165,7 @@ python preview.py --at 6.42 9.48 11.27 20.5 -o shots.png
 
 ## 项目信息
 
-[制作方法](SSE-02.md) · [更新日志](CHANGELOG.md) · [时间轴](timeline.py) · [镜头与特效](visuals.py) · [音频与导出](market_cinema.py)
+[上一版 SSE-02](SSE-02.md) · [更新日志](CHANGELOG.md) · [时间轴](timeline.py) · [镜头与特效](visuals.py) · [音频与导出](market_cinema.py)
 
 运行 `python -m unittest -v` 执行测试。欢迎提交使用反馈及可复现的问题。
 
