@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "unit": "CNY / MWh",
+  "actors": {
+    "west": {
+      "name": "West",
+      "bands": [
+        "#167952",
+        "#82e2a5",
+        "#148061"
+      ]
+    },
+    "east": {
+      "name": "East",
+      "bands": [
+        "#bd324d",
+        "#fff0bc",
+        "#ce4650"
+      ]
+    },
+    "grid": {
+      "name": "Grid",
+      "bands": [
+        "#2666a0",
+        "#73c9f4",
+        "#193c84"
+      ]
+    }
+  },
+  "places": {
+    "west": [
+      -48,
+      37
+    ],
+    "east": [
+      17,
+      38
+    ],
+    "grid": [
+      -13,
+      57
+    ]
+  },
+  "tracks": {
+    "stage": [
+      [
+        0,
+        {
+          "action": "fill",
+          "cast": [],
+          "label": "Battery full."
+        }
+      ],
+      [
+        2,
+        {
+          "action": "cash",
+          "cast": [],
+          "label": "The plant pays you."
+        }
+      ],
+      [
+        4,
+        {
+          "action": "ask",
+          "cast": [],
+          "label": "Would you plug in?"
+        }
+      ],
+      [
+        6,
+        {
+          "action": "offer",
+          "cast": [
+            "west",
+            "east"
+          ],
+          "label": "Cut output"
+        }
+      ],
+      [
+        9,
+        {
+          "action": "refuse",
+          "cast": [
+            "west",
+            "east"
+          ],
+          "label": "Cut output"
+        }
+      ],
+      [
+        12,
+        {
+          "action": "call",
+          "cast": [
+            "west",
+            "east",
+            "grid"
+          ],
+          "label": "Grid calling"
+        }
+      ],
+      [
+        17,
+        {
+          "action": "agree",
+          "cast": [
+            "west",
+            "east",
+            "grid"
+          ],
+          "label": "Cut agreed"
+        }
+      ],
+      [
+        20,
+        {
+          "action": "blink",
+          "cast": [
+            "grid"
+          ],
+          "label": "In time?"
+        }
+      ],
+      [
+        21,
+        {
+          "action": "shock",
+          "cast": [
+            "grid"
+          ],
+          "label": "Below zero?"
+        }
+      ],
+      [
+        24,
+        null
+      ]
+    ],
+    "map": [
+      [
+        6,
+        [
+          "west",
+          "east"
+        ]
+      ],
+      [
+        9,
+        [
+          "west",
+          "east",
+          "break"
+        ]
+      ],
+      [
+        12,
+        [
+          "grid",
+          "west",
+          "east",
+          "fork"
+        ]
+      ],
+      [
+        17,
+        [
+          "west",
+          "east"
+        ]
+      ],
+      [
+        21,
+        null
+      ]
+    ],
+    "title": [
+      [
+        24,
+        "Suppliers pay to sell power"
+      ]
+    ],
+    "detail": [
+      [
+        24,
+        "Fictional wholesale market"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "row": 9,
+      "beats": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "zero": {
+    "start": 22.5,
+    "end": 32
+  }
+}

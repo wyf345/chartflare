@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · 2026-12-20
+
+- 新增[选镜手册](PLAYBOOK.md)与海岛三方通话示例。分镜可编排物件、国家球、双路地图、多拍冲击与零线锁定。SSE-03 更新至 3.1。
+- [Shot guide](PLAYBOOK.en.md), illustrated props, three-way calls, branching routes, multiple impacts per observation and a fixed zero camera. Run `python cinema_demo.py --relay --en`. Existing scenes keep their original defaults.
+
 ## 1.1.0 — Independent story tracks · 2026-12-19
 
 - 标题、说明、左右双方、关系和离线地图可独立定时。新增同日分时报价、收尾对照曲线、指定音乐起点、本地录音音效和渲染前检查。原命令继续可用。见[中文分镜指南](SCENES.md)。

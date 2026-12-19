@@ -2,7 +2,7 @@
 
 [中文](SSE-03.md) · [Example data](examples/island.en.csv) · [Opening plan](examples/island.en.json) · [Render guide](README.en.md)
 
-Production standard 3.0 · Public edition for ChartFlare 1.0.0
+Production standard 3.1 · [Shot guide](PLAYBOOK.en.md)
 
 History gives the audience a reason to care. Prices show scale and duration. Camera and sound give that change a rhythm. The author researches and stages the events. ChartFlare executes the supplied timeline.
 
@@ -49,6 +49,19 @@ Start a rally with a short thump. Build toward a wider burst and keep momentum t
 Separate occurrence, publication, first tradable session and screen time. For a direct shock, document the reaction window and evidence. Describe background events in parallel. When a company fails as an index rises, identify both subjects and avoid celebratory cues over the failure. Attribute competing claims. Keep the source table and original references.
 
 Document permission to use a work in a film separately from permission to redistribute its raw files. Ship only cleared materials. Provide an offline example.
+
+## Directing with objects, reactions and price
+
+Write the expectation first. Choose one visible action that changes it. A line of text or a reaction may last several beats.
+
+1. Start with a familiar action. Fill a meter, show cash coming back, then ask a question. Mark a hypothetical as such. Identify the actual market and unit when the chart takes over.
+2. Give a verb to a prop. Pass a proposal, push it back, replace it with a price tag. Keep sides stable and use short labels when they help.
+3. For one round of talks, place a mediator above two parties. Fork the waveform and map, then check the agreement in place. Separate events when their order matters. The staging cannot establish motives or a simultaneous call.
+4. Let the audience register a win. A blink can hand attention back to the falling tip. Show dates when the delay explains the outcome.
+5. Score a single move over several hits. Preserve observed prices and timestamps. Time the electric attack to the drum, clear the tail, and let the next hit land. Never turn extra beats into invented quotes or repeated returns.
+6. Before crossing zero, allow room for the low. Hold the vertical scale and reference through the run, then pull back. Other subjects may benefit from a previous high or an issue price on the same basis.
+
+Use 40/30/20/10 as a discussion prompt for chart, cast, map and text. Attention may shift to the negotiators and back to the price on impact. Keep helpful labels. No screen-area or airtime quotas apply.
 
 ## 10 · Delivery checks
 

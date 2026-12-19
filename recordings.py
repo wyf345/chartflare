@@ -53,8 +53,10 @@ def recorded(track, directory, decode, rate):
     # Schedule before slicing. A late prologue tail must not cross the rewind.
     events = []
     opening = track.opening
-    for sec, kind, _ in track.hits:
+    for j, (sec, kind, row) in enumerate(track.hits):
         end = opening["reverse_at"] if opening and sec < opening["reverse_at"] else track.duration
+        if getattr(track, "scene", None) and row in track.scene.run_rows and j+1 < len(track.hits):
+            end = min(end, track.hits[j+1][0]-.02)
         if kind == "strike":
             events.extend([(sec, "electric", .31, min(end, sec+.44)),
                            (sec+.035, "thunder", .33, min(end, sec+1.38))])

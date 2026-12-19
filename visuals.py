@@ -195,7 +195,10 @@ class Renderer:
             ink.fill(0)
             for age, kind, idx in active:
                 if kind == "strike":
-                    lightning(ink, tip, age, idx, scale)
+                    seed = idx
+                    if tl.scene and idx in tl.scene.run_rows:
+                        seed += round((t-age)*tl.fps)
+                    lightning(ink, tip, age, seed, scale)
                     continue
                 if age < 0 or any(k == "strike" and -.1 < a < age for a, k, _ in active):
                     continue
@@ -216,6 +219,14 @@ class Renderer:
         if tl.scene and tl.scene.comparison:
             from scene_view import reference
             reference(img, tl.scene, beat, tl.camera(f), scale, tl.z)
+        if tl.scene and tl.scene.zero_span:
+            start, end, _ = tl.scene.zero_span
+            if start <= beat <= end:
+                level = round(cy*size)
+                cv.rectangle(img, (8*scale,level-12*scale), (39*scale,level+11*scale),
+                             (110,205,255), -1)
+                cv.putText(img, "0", (17*scale,level+6*scale), cv.FONT_HERSHEY_SIMPLEX,
+                           .55*scale,(24,14,6),2*scale,cv.LINE_AA)
         return self.hud(img, t, int(pos))
 
     def hud(self, img, t, i):

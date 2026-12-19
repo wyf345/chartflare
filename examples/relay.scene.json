@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "unit": "元 / 兆瓦时",
+  "actors": {
+    "west": {
+      "name": "西岛",
+      "bands": [
+        "#167952",
+        "#82e2a5",
+        "#148061"
+      ]
+    },
+    "east": {
+      "name": "东岛",
+      "bands": [
+        "#bd324d",
+        "#fff0bc",
+        "#ce4650"
+      ]
+    },
+    "grid": {
+      "name": "电网",
+      "bands": [
+        "#2666a0",
+        "#73c9f4",
+        "#193c84"
+      ]
+    }
+  },
+  "places": {
+    "west": [
+      -48,
+      37
+    ],
+    "east": [
+      17,
+      38
+    ],
+    "grid": [
+      -13,
+      57
+    ]
+  },
+  "tracks": {
+    "stage": [
+      [
+        0,
+        {
+          "action": "fill",
+          "cast": [],
+          "label": "假如电池充满了"
+        }
+      ],
+      [
+        2,
+        {
+          "action": "cash",
+          "cast": [],
+          "label": "电厂还倒贴你钱"
+        }
+      ],
+      [
+        4,
+        {
+          "action": "ask",
+          "cast": [],
+          "label": "你还充不充？"
+        }
+      ],
+      [
+        6,
+        {
+          "action": "offer",
+          "cast": [
+            "west",
+            "east"
+          ],
+          "label": "减发电"
+        }
+      ],
+      [
+        9,
+        {
+          "action": "refuse",
+          "cast": [
+            "west",
+            "east"
+          ],
+          "label": "减发电"
+        }
+      ],
+      [
+        12,
+        {
+          "action": "call",
+          "cast": [
+            "west",
+            "east",
+            "grid"
+          ],
+          "label": "电网协调"
+        }
+      ],
+      [
+        17,
+        {
+          "action": "agree",
+          "cast": [
+            "west",
+            "east",
+            "grid"
+          ],
+          "label": "同意减发"
+        }
+      ],
+      [
+        20,
+        {
+          "action": "blink",
+          "cast": [
+            "grid"
+          ],
+          "label": "来得及吗？"
+        }
+      ],
+      [
+        21,
+        {
+          "action": "shock",
+          "cast": [
+            "grid"
+          ],
+          "label": "电价跌破零？"
+        }
+      ],
+      [
+        24,
+        null
+      ]
+    ],
+    "map": [
+      [
+        6,
+        [
+          "west",
+          "east"
+        ]
+      ],
+      [
+        9,
+        [
+          "west",
+          "east",
+          "break"
+        ]
+      ],
+      [
+        12,
+        [
+          "grid",
+          "west",
+          "east",
+          "fork"
+        ]
+      ],
+      [
+        17,
+        [
+          "west",
+          "east"
+        ]
+      ],
+      [
+        21,
+        null
+      ]
+    ],
+    "title": [
+      [
+        24,
+        "减发前，卖电先得倒贴"
+      ]
+    ],
+    "detail": [
+      [
+        24,
+        "岛上批发电价 · 虚构示例"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "row": 9,
+      "beats": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "zero": {
+    "start": 22.5,
+    "end": 32
+  }
+}

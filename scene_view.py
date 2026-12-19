@@ -44,6 +44,13 @@ class Atlas:
                 self.views.append(None)
                 continue
             x, y = scene.places[value[0]]
+            if len(value)==4:
+                offsets = [shortest(scene.places[k][0]-x) for k in value[:3]]
+                ys = [scene.places[k][1] for k in value[:3]]
+                lon = shortest(x+(min(offsets)+max(offsets))/2)
+                zoom = min(1.55, 135/max(np.ptp(offsets), 1), 107/max(np.ptp(ys), 1))
+                self.views.append((lon, (min(ys)+max(ys))/2, zoom))
+                continue
             x2, y2 = scene.places[value[min(1, len(value)-1)]]
             dx = shortest(x2-x)
             lon = shortest(x+dx/2)
@@ -78,12 +85,12 @@ class Atlas:
         m = cv.warpAffine(coast(), mat, (540*s, 552*s))
         grid = cv.multiply(cv.cvtColor(m, cv.COLOR_GRAY2BGR), self.tint, scale=gain/255)
         points = []
-        for key in value[:2]:
+        for key in value[:3 if len(value)==4 else 2]:
             x, y = self.scene.places[key]
             points.append(s*np.array([270+3*zoom*shortest(x-lon), 268+3*zoom*(lat-y)]))
         ink = np.zeros_like(grid)
-        if len(points) == 2:
-            a, b = points
+        for target in points[1:]:
+            a, b = points[0], target
             bend = [-80, -10] if abs(b[0]-a[0]) < 70*s else [0, -93]
             mid = (a+b)/2+s*np.array(bend)
             u = np.linspace(0., 1., 101)[:, None]
@@ -148,6 +155,11 @@ def panel(scene, pic, text, scale, beat, chapter, fallback):
         alpha = round(255*ease(age/.19)*ease(remaining/.15))
         return value, (255 if age == beat and remaining > .15 else alpha)
 
+    state = scene.state("stage", beat)
+    if state[0] is not None:
+        from staging import draw_stage
+        draw_stage(scene, pic, text, scale, state, beat)
+        return
     left, right, link = read("left"), read("right"), read("relation")
     if any(k in scene.lanes for k in ("left", "right", "relation")):
         for side, (key, alpha) in enumerate((left, right)):

@@ -33,6 +33,16 @@ python starter.py
 
 Play **`film.mp4`** in the new `chartflare-*` folder printed in the terminal. The 20.6-second demo uses Chinese captions, the 108 BPM *Tideglass* score and synthesized effects by default. Each run creates a fresh folder. Rendering works offline after installation with no API key.
 
+## One call, two islands, six strikes
+
+A proposed cut comes back unsigned. The grid operator calls both islands at once. A check mark appears, the operator blinks, and the price drops through zero. Watch the gap widen with each beat.
+
+```sh
+python cinema_demo.py --relay --en
+```
+
+Open `relay.en.scene.mp4`. The fictional demo uses the built-in score. Add your own recordings with `--sfx-dir assets/sfx`. [Adapt a shot](PLAYBOOK.en.md) · [Edit the scene](examples/relay.en.scene.json)
+
 ## v1.1.0 · Let the headline stay on screen
 
 Who buys the island’s power when the cable goes down? Keep the wind farm on the left, switch the buyer on the right and break the route on the map. Prices keep moving to the beat. The final shot compares both markets on the same day.

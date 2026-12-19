@@ -58,16 +58,19 @@ class Storyboard:
     def __init__(self, path, track):
         path = Path(path)
         cfg = json.loads(path.read_text(encoding="utf-8-sig"))
-        fields(cfg, {"version", "unit", "actors", "places", "tracks", "comparison"}, {"version", "tracks"})
+        fields(cfg, {"version", "unit", "actors", "places", "tracks", "comparison", "runs", "zero"}, {"version", "tracks"})
         if type(cfg["version"]) is not int or cfg["version"] != 1:
             raise ValueError("Expected scene version 1")
         self.unit = label(cfg["unit"], 21) if "unit" in cfg else ""
-        self.actors, self.places = {}, {}
+        from staging import colors, parse
+        self.actors, self.places, self.bands = {}, {}, {}
         for kind in ("actors", "places"):
             if not isinstance(cfg.get(kind, {}), dict):
                 raise ValueError(f"{kind} must be a dictionary")
         for key, actor in cfg.get("actors", {}).items():
-            fields(actor, {"name", "icon"}, {"name"})
+            fields(actor, {"name", "icon", "bands"}, {"name"})
+            if "bands" in actor:
+                self.bands[label(key)] = colors(actor["bands"])
             icon = None
             if "icon" in actor:
                 image_path = (path.parent / label(actor["icon"], 240)).resolve()
@@ -89,6 +92,10 @@ class Storyboard:
             return value
 
         def route(value):
+            if isinstance(value, list) and len(value)==4 and value[-1]=="fork":
+                if any(label(v) not in self.places for v in value[:3]) or len(set(value[:3]))!=3:
+                    raise ValueError("A fork needs three distinct places")
+                return tuple(value)
             if not isinstance(value, list) or len(value) not in (1, 2, 3):
                 raise ValueError("Map needs [point] or [origin, destination, mode]")
             if any(label(v) not in self.places for v in value[:2]):
@@ -99,14 +106,16 @@ class Storyboard:
 
         parsers = {"title": lambda v: label(v, 34), "detail": lambda v: label(v, 60),
                    "left": actor_id, "right": actor_id, "relation": lambda v: label(v, 18),
-                   "map": route}
+                   "map": route, "stage": lambda v: parse(v, self.actors)}
         fields(cfg["tracks"], parsers)
         self.limit = (track.duration-track.offset)/track.beat
         self.lanes = {key: Lane(data, parsers[key], self.limit, key)
                       for key, data in cfg["tracks"].items()}
+        from choreography import direct
         self.comparison = None
         if "comparison" in cfg:
             self.prepare_comparison(track, cfg["comparison"])
+        direct(track, cfg, self)
 
     def state(self, name, beat):
         return self.lanes[name].at(beat) if name in self.lanes else (None, 0., 0.)
@@ -184,4 +193,5 @@ class Storyboard:
                 warnings.append(f"Check camera direction on row {row}, frame {f}")
             hits.append(dict(frame=f, seconds=t, row=row, effect=kind, rise_540px=round(2*dy, 2)))
         return dict(frames=track.frames, fps=track.fps, seconds=track.duration,
-                    holds_beat_seconds=holds, hits=hits, warnings=warnings)
+                    holds_beat_seconds=holds, hits=hits, warnings=warnings,
+                    run_rows=sorted(self.run_rows), zero_beat_range_y540=self.zero_span)
