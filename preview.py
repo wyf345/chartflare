@@ -52,7 +52,7 @@ def sheet(view, frames):
         text(x, 176, f"0{i+1}    /    {int(elapsed//60):02d}:{elapsed%60:05.2f}", 23, gold)
         shot = Image.fromarray(view.frame(frame))
         paper.paste(shot.resize((360, 640), Image.Resampling.LANCZOS), (x, 222))
-    text(53, 909, "SSE-02     /     STORYBOARD", 21, grey)
+    text(53, 909, "SSE-03     /     STORYBOARD" if view.tl.scene else "SSE-02     /     STORYBOARD", 21, grey)
     text(1547, 909, f"9:16     /     {view.tl.fps} FPS     /     {view.tl.duration:.2f} S", 21, grey, "rt")
     return paper
 
@@ -68,11 +68,15 @@ def main():
     parser.add_argument("--offset", type=float, default=0)
     parser.add_argument("--at", type=float, nargs=4, metavar="SECONDS")
     parser.add_argument("-o", "--output", type=Path, default=Path("preview.png"))
+    parser.add_argument("--linear", action="store_true")
+    parser.add_argument("--scene", type=Path)
+    parser.add_argument("--opening", type=Path)
     args = parser.parse_args()
     if args.output.suffix.lower() != ".png":
         parser.error("预览文件应为 .png")
     try:
-        track = Timeline(read_points(args.csv), args.bpm, args.fps, args.offset)
+        track = Timeline(read_points(args.csv, linear=args.linear), args.bpm, args.fps, args.offset,
+                         linear=args.linear, opening=args.opening, scene=args.scene)
         frames = keyframes(track, args.at)
         title = args.title or args.csv.stem
         if args.csv.resolve() == example.resolve():
@@ -91,4 +95,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

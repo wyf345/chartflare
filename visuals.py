@@ -109,6 +109,10 @@ class Renderer:
         self.font_path = path
         self.scale = width//540
         self.width, self.height = width, 960*self.scale
+        self.atlas = None
+        if timeline.scene and "map" in timeline.scene.lanes:
+            from scene_view import Atlas
+            self.atlas = Atlas(timeline.scene, self.scale)
         self.background = np.empty((self.height, width, 3), np.uint8)
         for k, color in enumerate(([6, 17, 8], [4, 10, 6], [5, 12, 7])):
             self.background[:, :, k] = np.interp(np.linspace(0, 2, self.height),
@@ -126,12 +130,21 @@ class Renderer:
         active = [(t-mark, kind, idx) for mark, kind, idx in tl.hits if -.1 <= t-mark <= 1]
         opening = tl.opening
         reverse = opening and opening["reverse_at"] <= t < opening["resume_at"]
+        beat = (t-tl.offset)/tl.beat
+        if self.atlas:
+            weight = 1.
+            if opening:
+                weight = 1-.68*float(ease((t-opening["reverse_at"])/.19) *
+                                      ease((opening["resume_at"]-t)/.2))
+            self.atlas.paint(img, beat, weight)
         if reverse:
             active = []
             # A dim continuation and a warm tracking head make time direction legible.
             idx = np.arange(math.floor(pos)+1, opening["end"]+1)
             if len(idx):
-                path = np.rint(np.c_[cx+step*idx, cy+zoom*tl.z[idx]]*size).astype(np.int32)
+                ghost = np.r_[pos, idx]
+                path = np.rint(np.c_[cx+step*ghost, cy+zoom*np.r_[tl.tip[f], tl.z[idx]]]
+                               *size).astype(np.int32)
                 u = (t-opening["reverse_at"])/(opening["resume_at"]-opening["reverse_at"])
                 strength = float(ease(u*5)*ease((.88-u)*5))
                 cv.polylines(img, [path], False, tuple(round(k*strength) for k in (130,95,54)),
@@ -186,7 +199,8 @@ class Renderer:
                     continue
                 if age < 0 or any(k == "strike" and -.1 < a < age for a, k, _ in active):
                     continue
-                anchor = round((t-age)*tl.fps)
+                anchor = (math.ceil((t-age)*tl.fps-1e-9) if tl.scene
+                          else round((t-age)*tl.fps))
                 origin = np.array([tl.x[anchor], tl.y[anchor]])*size
                 if age < .24:
                     a = 1-age/.24
@@ -199,6 +213,9 @@ class Renderer:
                         shell(ink, origin+[side*102*scale, 48*scale],
                               age-.18-side*.035, 301+idx+side, .54, scale)
             bloom(img, ink, 1.55)
+        if tl.scene and tl.scene.comparison:
+            from scene_view import reference
+            reference(img, tl.scene, beat, tl.camera(f), scale, tl.z)
         return self.hud(img, t, int(pos))
 
     def hud(self, img, t, i):
@@ -209,11 +226,21 @@ class Renderer:
         draw = ImageDraw.Draw(pic, "RGBA")
         gold, muted = "#ffcc79", "#a3afc1"
         for start, end in [(0, 146), (698, 960)]:
-            draw.rectangle((0, start*scale, self.width, end*scale), (7, 8, 13, 226))
+            draw.rectangle((0, start*scale, self.width, end*scale), (7, 8, 13, 255 if tl.scene else 226))
         def text(x, y, label, h, color, width, align="lt"):
             while h > 8 and font(self.font_path, h*scale).getlength(label) > width*scale:
                 h -= 1
-            draw.text((x*scale, y*scale), label, fill=color, font=font(self.font_path, h*scale), anchor=align)
+            if tl.scene and isinstance(color, tuple) and len(color) == 4 and color[3] != 255:
+                # Drawing RGBA directly into RGB ignores alpha in some Pillow builds.
+                if color[3] == 0:
+                    return
+                layer = Image.new("RGBA", pic.size)
+                ImageDraw.Draw(layer).text((x*scale, y*scale), label, fill=color,
+                                           font=font(self.font_path, h*scale), anchor=align)
+                pic.paste(layer, (0, 0), layer)
+            else:
+                draw.text((x*scale, y*scale), label, fill=color,
+                          font=font(self.font_path, h*scale), anchor=align)
 
         opening = tl.opening
         prologue = opening and t < opening["resume_at"]
@@ -225,21 +252,29 @@ class Renderer:
         if rewind:
             text(26, 72, opening["back"], 32, gold, 478)
         else:
-            text(512, 31, item.day.strftime("%Y.%m.%d"), 17, muted, 151, "rt")
+            stamp = item.day.strftime("%Y.%m.%d") + ("  "+item.clock if item.clock else "")
+            text(512, 31, stamp, 17, muted, 176, "rt")
             color = "#ff445d" if item.close >= data[max(0,i-1)].close else "#14e78c"
             text(24, 66, f"{item.close:,.2f}", 50, color, 294)
             if not prologue:
-                text(512, 70, "DELTA" if tl.linear else "FROM START", 13, muted, 150, "rt")
+                unit = tl.scene.unit if tl.scene else ""
+                caption = ("DELTA" if tl.linear else "FROM START") + (" · "+unit if unit else "")
+                text(512, 70, caption, 13, muted, 180, "rt")
                 text(512, 94, label, 23, gold, 174, "rt")
         chapter = next((ch for row,ch in reversed(tl.chapters) if row <= i), None)
         if prologue:
             text(26, 732, "REWIND" if rewind else "PROLOGUE", 15, gold, 480)
             text(26, 774, opening["hook"], 33, "#f8f9fc", 488)
         else:
-            text(26, 732, chapter or f"{data[0].day.year}   /   {item.day.year}", 17, gold, 480)
+            if not tl.scene:
+                text(26, 732, chapter or f"{data[0].day.year}   /   {item.day.year}", 17, gold, 480)
             row = next((r for r in reversed(tl.details) if r <= i and
                         (not opening or r >= opening["land"])), None)
-            if row is not None:
+            if tl.scene:
+                from scene_view import panel
+                fallback = {} if row is None else dict(title=data[row].event, detail=tl.details[row])
+                panel(tl.scene, pic, text, scale, (t-tl.offset)/tl.beat, chapter, fallback)
+            elif row is not None:
                 progress = float(ease((t-tl.times[row])/.22))
                 alpha = int(255*progress)
                 text(26, 774+round(12*(1-progress)), data[row].event, 33, (248,249,252,alpha), 488)

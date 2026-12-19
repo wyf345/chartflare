@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "unit": "credits/MWh",
+  "actors": {
+    "island": {
+      "name": "Wind farm"
+    },
+    "factory": {
+      "name": "Factory"
+    },
+    "grid": {
+      "name": "Mainland"
+    }
+  },
+  "places": {
+    "island": [-29, 38],
+    "factory": [-28, 38],
+    "grid": [-9, 39]
+  },
+  "tracks": {
+    "left": [
+      [9, "island"]
+    ],
+    "right": [
+      [9, "factory"],
+      [17.5, "grid"]
+    ],
+    "relation": [
+      [9, "Supply"],
+      [13.5, "Closed"],
+      [17.5, "Repairs"],
+      [27.75, "Online"]
+    ],
+    "title": [
+      [9, "The turbines start turning"],
+      [13.5, "The biggest factory shuts down"],
+      [17.5, "Surplus power has nowhere to go"],
+      [23, "Producers pay to sell power"],
+      [27.75, "The cable comes back online"],
+      [32, "Same day, a 56-credit gap"]
+    ],
+    "detail": [
+      [9, "The island exports spare power to the mainland."],
+      [13.5, "The wind still blows. Who buys the surplus?"],
+      [17.5, "The island’s only export cable is under repair."],
+      [23, "Stopping turbines also costs money. Prices go negative."],
+      [27.75, "The mainland buys again. Prices turn positive."],
+      [32, "On May 14 the island pays 22. The mainland earns 34."]
+    ],
+    "map": [
+      [0, ["island","grid"]],
+      [9, ["island"]],
+      [17.5, ["island","grid","break"]],
+      [20, ["island"]],
+      [27.75, ["island","grid"]],
+      [32, null]
+    ]
+  },
+  "comparison": {
+    "start": 32,
+    "end": 37,
+    "name": "Mainland",
+    "primary": "Island",
+    "focus": 13,
+    "points": [
+      [8, 32],
+      [9, 31],
+      [10, 29],
+      [11, 33],
+      [12, 35],
+      [13, 34],
+      [14, 36],
+      [15, 38],
+      [16, 37],
+      [17, 38]
+    ]
+  }
+}

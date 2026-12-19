@@ -33,6 +33,18 @@ python starter.py
 
 Play **`film.mp4`** in the new `chartflare-*` folder printed in the terminal. The 20.6-second demo uses Chinese captions, the 108 BPM *Tideglass* score and synthesized effects by default. Each run creates a fresh folder. Rendering works offline after installation with no API key.
 
+## v1.1.0 · Let the headline stay on screen
+
+Who buys the island’s power when the cable goes down? Keep the wind farm on the left, switch the buyer on the right and break the route on the map. Prices keep moving to the beat. The final shot compares both markets on the same day.
+
+![Island power, cable repairs, negative prices and the closing comparison](examples/scene-en.jpg)
+
+```sh
+python cinema_demo.py --scene --en
+```
+
+Open `island.en.scene.mp4`. This command uses the built-in Tideglass score. For a cut with effects, download the English MP4 from the [GitHub release](https://github.com/wyf345/chartflare/releases/tag/v1.1.0). The [scene guide](SCENES.en.md) covers custom music, recordings and timing each layer independently.
+
 ## Start at the turning point
 
 Why would a power producer pay to sell electricity? A fictional island market drops below zero. Rewind to the wind farm launch, then follow a factory closure, a cable outage and the return of exports.
@@ -45,10 +57,10 @@ After installing the dependencies above, run `python cinema_demo.py --en` to ren
 python market_cinema.py examples/island.en.csv --linear --opening examples/island.en.json --bpm 108 --title "Island power / fictional" -o my-cut.mp4
 ```
 
-- In the [CSV](examples/island.en.csv), `chapter` persists until replaced. `event` and its optional `detail` form a title and supporting line. Limits are 24, 34 and 60 characters. Pair chapter changes with a new event to replace the previous title. Dates and beats must increase.
+- In the [CSV](examples/island.en.csv), `chapter` persists until replaced. `event` and its optional `detail` form a title and supporting line. Limits are 24, 34 and 60 characters. Pair chapter changes with a new event to replace the previous title. Timestamps and beats must each increase.
 - The [opening plan](examples/island.en.json) counts data rows from zero, excluding the header. Play `start` through `end` in `beats` beats. Travel back to `land` over `rewind` beats, then play forward. Use 0 ≤ land ≤ start < end, 1–128 beats per section, and 1–38 characters each for `hook` and `back`. Name the actual destination in back. Quotes disappear during rewind. A moving light and separate sound cue signal the change in direction. Omit --opening for a chronological cut.
 - Positive prices use a logarithmic axis by default. `--linear` accepts signed prices, marks zero when in view and shows the absolute price difference from the main story's opening row. Identify contract changes. Use one scale per film.
-- These options apply to the Python film renderer. The web player and original storyboard tool preview the base example. Check the entire score after changing the opening. See [SSE-03](SSE-03.en.md).
+- Both the renderer and `preview.py` accept `--opening`, `--linear` and `--scene`. The web player covers the base example. Check the entire score after changing the opening. See [SSE-03](SSE-03.en.md).
 
 ## Generate a starter pack
 
@@ -97,7 +109,8 @@ date,close,low,high,beat,event,effect
 
 | Column | Meaning |
 | --- | --- |
-| date | Increasing YYYY-MM-DD dates |
+| date | YYYY-MM-DD, in chronological order |
+| time | For multiple observations on a date, supply HH:MM or HH:MM:SS on every row that day. Use one time zone and strictly increasing timestamps |
 | close | Positive by default, in consistent units, adjusted on the same basis |
 | beat | Increasing beat numbers starting at zero. Fractions are welcome |
 | low / high | Optional interval extremes. Each defaults to close |
@@ -135,6 +148,8 @@ To reproduce the Chinese storyboard, use Microsoft YaHei, PingFang or Noto Sans 
 </details>
 
 ## Layered sound effects
+
+This section covers the original mode. In scene mode, effects require an explicit `--sfx-dir`. See the [scene guide](SCENES.en.md).
 
 The downloaded HTML plays the finished **Tideglass** mix with five recorded layers. The four playlist songs are excluded. Python renders synthesize cues offline, including the final zoom. To add your own recordings, place any of these files in `assets/sfx/` beside the project code. Both render commands load them automatically. Check the **Local SFX** line in the terminal. A gain of zero mutes effects.
 

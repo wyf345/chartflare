@@ -26,7 +26,7 @@ def load_opening(path: Path):
     return config
 
 
-def prepend(track, path, offset):
+def prepend(track, path, offset, *, by_distance=False):
     cfg = load_opening(path)
     lo, hi, entry = (cfg[k] for k in ("start", "end", "land"))
     if not 0 <= entry <= lo < hi < len(track.data):
@@ -56,10 +56,18 @@ def prepend(track, path, offset):
         return np.interp(body, old_clock, series)
     u = np.clip((clock-reverse)/(resume-reverse), 0., 1.)
     to_wide, to_local = ease(u/.26), ease((u-.73)/.27)
-    focus = ease((u-.22)/.56)
+    focus = ease((u-.26)/.47) if by_distance else ease((u-.22)/.56)
     pre = np.interp(clock, intro, np.arange(lo, hi+1))
     pre = np.floor(pre) + ease(pre % 1)
-    pos = np.where(clock < resume, pre + focus*(entry-hi), sample(track.pos))
+    reverse_pos = hi + focus*(entry-hi)
+    if by_distance:
+        # Track screen distance on the overview, including very steep segments.
+        depth = np.ptp(track.ranges[:hi+1])
+        vertices = np.arange(hi, entry-1, -1)
+        lengths = np.hypot(222/hi, np.diff(track.z[vertices]) * (173/max(depth, 1e-9)))
+        distance = np.r_[0, np.cumsum(lengths)]
+        reverse_pos = np.interp(focus*distance[-1], distance, vertices)
+    pos = np.where(clock < reverse, pre, np.where(clock < resume, reverse_pos, sample(track.pos)))
     tip = np.interp(pos, np.arange(len(track.data)), track.z)
     near = track.ranges[max(0, lo-4):hi+1]
     full = track.ranges[:hi+1]
@@ -76,9 +84,16 @@ def prepend(track, path, offset):
     anchor = blend(center, middle, track.tip-(track.y-212)/track.scale)
     track.step = blend(min(22., 166/(hi-lo)), 222/hi, track.step)
     track.x = blend(72+(pre-lo)*158/(hi-lo), 23+222*pos/hi, track.x)
-    track.y = 212 + size*(tip-anchor)
+    if by_distance:
+        # Interpolate screen coordinates, not the product of two moving
+        # transforms. A wide-to-macro rack can otherwise leave the viewport.
+        track.y = blend(212+close_scale*(tip-center), 212+wide_scale*(tip-middle), track.y)
+    else:
+        track.y = 212 + size*(tip-anchor)
     track.scale, track.tip, track.pos = size, tip, pos
     track.times = times + delay
+    if by_distance:
+        track.intro_times = intro
     track.hits = [(intro[i-lo], track.data[i].effect, i)
                   for i in range(lo+1, hi+1) if track.data[i].effect]
     track.hits += [(track.times[i], p.effect, i) for i,p in enumerate(track.data)

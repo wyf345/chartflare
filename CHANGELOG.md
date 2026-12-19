@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — Independent story tracks · 2026-12-19
+
+- 标题、说明、左右双方、关系和离线地图可独立定时。新增同日分时报价、收尾对照曲线、指定音乐起点、本地录音音效和渲染前检查。原命令继续可用。见[中文分镜指南](SCENES.md)。
+- Time headlines, supporting text, participants, relationships and offline routes separately. Compare two markets on a shared row, including intraday observations.
+- Choose a music in-point and gain. Load recordings explicitly for scene effects, including the rewind. Check timing and media with `--inspect` and preview four frames before encoding.
+- Try either language with `python cinema_demo.py --scene` or `python cinema_demo.py --scene --en`. Existing commands still work. See the [English scene guide](SCENES.en.md).
+
 ## 1.0.0 — Cinematic Storytelling · 2026-12-19
 
 - Added SSE-03 in Chinese and English. The island power example uses fictional data, original synthesized music and a bilingual script.

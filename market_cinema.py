@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import math
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -132,13 +134,30 @@ def soundtrack(track):
     yield round((track.times[-1]+.4*track.beat)*RATE), tail.astype("float32")
 
 
-def encode(out, view, music=None, fx_gain=1.0):
+def music_segment(path, start):
+    skip = round(start*RATE)
+    for buf in music_stream(path):
+        if skip >= buf.shape[1]:
+            skip -= buf.shape[1]
+            continue
+        yield buf[:, skip:]
+        skip = 0
+
+
+def cues_for(track, directory):
+    if directory is not None:
+        from recordings import recorded
+        return recorded(track, directory, music_stream, RATE)
+    return iter(()) if track.scene else soundtrack(track)
+
+
+def encode(out, view, music=None, fx_gain=1.0, *, sfx_dir=None, music_start=0, music_gain=.43):
     track = view.tl
     size = RATE//track.fps
     active = []
-    upcoming = iter(soundtrack(track))
+    upcoming = iter(cues_for(track, sfx_dir)) if fx_gain else iter(())
     pending = next(upcoming, None)
-    song = music_stream(music) if music else iter(())
+    song = music_segment(music, music_start) if music else iter(())
     buffer = np.zeros((2, 0), dtype="float32")
     with av.open(str(out), "w", options={"movflags": "+faststart"}) as mux:
         video = mux.add_stream("libx264", rate=track.fps)
@@ -163,17 +182,17 @@ def encode(out, view, music=None, fx_gain=1.0):
                     if part is None:
                         raise ValueError(f"音乐不足 {track.duration:.2f} 秒，请另选完整音轨或重新编排")
                     buffer = np.concatenate([buffer, part], axis=1)
-                block += .43*buffer[:, :size]
+                block += music_gain*buffer[:, :size]
                 buffer = buffer[:, size:]
             while pending and pending[0] < start+size:
                 active.append(pending)
                 pending = next(upcoming, None)
-            active = [(a,x) for a,x in active if a+len(x)>start]
+            active = [(a,x) for a,x in active if a+x.shape[-1]>start]
             for a, samples in active:
                 j = max(0, a-start)
                 k = max(0, start-a)
-                part = samples[k:k+size-j]
-                block[:, j:j+len(part)] += fx_gain*part
+                part = samples[..., k:k+size-j]
+                block[:, j:j+part.shape[-1]] += fx_gain*part
             left = (track.frames-i)*size - np.arange(size)
             block *= np.minimum(1, left/(RATE*.32))
             af = av.AudioFrame.from_ndarray(.91*np.tanh(block), format="fltp", layout="stereo")
@@ -186,22 +205,44 @@ def encode(out, view, music=None, fx_gain=1.0):
 
 
 def render(csv_path, output, title, bpm=108, fps=30, offset=0.0, width=540,
-           music=None, font=None, fx_gain=1.0, linear=False, opening=None):
+           music=None, font=None, fx_gain=1.0, linear=False, opening=None, *,
+           scene=None, sfx_dir=None, music_start=0., music_gain=.43, inspect=False):
     if output.suffix.lower() != ".mp4":
         raise ValueError("输出文件应为 .mp4")
-    if output.exists():
+    if output.exists() and not inspect:
         raise FileExistsError(f"已存在 {output}，请换一个输出名")
     if not title.strip() or len(title)>34 or not 0 <= fx_gain <= 2:
         raise ValueError("标题需 1–34 字，效果声音量范围 0–2")
     if width not in (540,1080):
         raise ValueError("支持宽度 540 或 1080")
+    if not math.isfinite(music_start) or music_start < 0 or not 0 <= music_gain <= 2:
+        raise ValueError("Invalid music offset or gain")
+    if music_start and not music:
+        raise ValueError("--music-start requires --music")
     track = Timeline(read_points(csv_path, linear=linear), bpm, fps, offset,
-                     linear=linear, opening=opening)
+                     linear=linear, opening=opening, scene=scene)
+    if inspect:
+        if not track.scene:
+            raise ValueError("--inspect requires --scene")
+        info = track.scene.audit(track)
+        info["recordings"] = (sum(1 for _ in cues_for(track, sfx_dir)) if fx_gain else 0)
+        if music:
+            required = track.frames*(RATE//fps)
+            length = 0
+            for buf in music_segment(music, music_start):
+                length += buf.shape[1]
+                if length >= required:
+                    break
+            if length < required:
+                raise ValueError(f"音乐不足 {track.duration:.2f} 秒")
+        print(json.dumps(info, ensure_ascii=False, indent=2))
+        return info
     view = Renderer(track, title, font_file(font), width)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as folder:
         tmp = Path(folder)/"render.mp4"
-        encode(tmp, view, music, fx_gain)
+        encode(tmp, view, music, fx_gain, sfx_dir=sfx_dir,
+               music_start=music_start, music_gain=music_gain)
         with av.open(str(tmp)) as result:
             if result.streams.video[0].frames != track.frames:
                 raise RuntimeError("视频帧数不符")
@@ -225,6 +266,11 @@ def main():
     parser.add_argument("--width", type=int, choices=[540,1080], default=540)
     parser.add_argument("--linear", action="store_true", help="Linear axis with zero and signed prices")
     parser.add_argument("--opening", type=Path, help="JSON prologue, rewind and landing plan")
+    parser.add_argument("--scene", type=Path, help="Independent editorial tracks in beat time")
+    parser.add_argument("--sfx-dir", type=Path, help="Only use recordings from this directory")
+    parser.add_argument("--music-start", type=float, default=0, help="Source offset in seconds")
+    parser.add_argument("--music-gain", type=float, default=.43)
+    parser.add_argument("--inspect", action="store_true", help="Check the scene and media without encoding")
     args = parser.parse_args()
     example = Path(__file__).with_name("example.csv")
     source = args.csv or example
@@ -233,7 +279,9 @@ def main():
         title = "海风指数 · 虚构示例"
     try:
         render(source, args.output, title, args.bpm, args.fps, args.offset,
-               args.width, args.music, args.font, args.fx_gain, args.linear, args.opening)
+               args.width, args.music, args.font, args.fx_gain, args.linear, args.opening,
+               scene=args.scene, sfx_dir=args.sfx_dir, music_start=args.music_start,
+               music_gain=args.music_gain, inspect=args.inspect)
     except (ValueError, OSError, RuntimeError) as err:
         parser.error(str(err))
 
