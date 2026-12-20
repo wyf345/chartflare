@@ -17,7 +17,7 @@ class DirectionTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.tmp = Path(temp.name)
-        self.stem = Path(__file__).parent / "examples" / "island"
+        self.stem = Path(__file__).parent / "fixtures" / "island"
         self.plan = self.stem.with_suffix(".json")
         self.csv = self.stem.with_suffix(".csv")
         self.data = read_points(self.csv, linear=True)

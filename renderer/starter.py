@@ -100,8 +100,8 @@ def main():
     args = parser.parse_args()
     folder = Path(mkdtemp(prefix="chartflare-", dir="."))
     print(folder.resolve(), flush=True)
-    source = Path(__file__).with_name("example.csv")
-    title = "海风指数 · 虚构示例"
+    source = Path(__file__).resolve().parents[1]/"reference"/"nasdaq.csv"
+    title = "纳斯达克综合指数 · 收盘选点"
     if args.nasdaq:
         source = folder / "sampled.csv"
         nasdaq(args.nasdaq, source)

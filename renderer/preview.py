@@ -59,7 +59,7 @@ def sheet(view, frames):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    example = Path(__file__).with_name("example.csv")
+    example = Path(__file__).resolve().parents[1]/"reference"/"nasdaq.csv"
     parser.add_argument("csv", type=Path, nargs="?", default=example)
     parser.add_argument("--title")
     parser.add_argument("--font", type=Path)
@@ -79,8 +79,8 @@ def main():
                          linear=args.linear, opening=args.opening, scene=args.scene)
         frames = keyframes(track, args.at)
         title = args.title or args.csv.stem
-        if args.csv.resolve() == example.resolve():
-            title = "海风指数 · 虚构示例"
+        if not args.title and args.csv.resolve() == example.resolve():
+            title = "纳斯达克综合指数 · 收盘选点"
         if not title.strip() or len(title) > 34:
             raise ValueError("标题需 1–34 字")
         view = Renderer(track, title, font_file(args.font))

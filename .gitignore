@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+projects/
+*.wav
+*.m4a
+*.flac
+*.mp3
+*.mp4
+!reference/nasdaq.mp4
+chartflare-*/
+preview.png

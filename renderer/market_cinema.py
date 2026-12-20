@@ -272,11 +272,11 @@ def main():
     parser.add_argument("--music-gain", type=float, default=.43)
     parser.add_argument("--inspect", action="store_true", help="Check the scene and media without encoding")
     args = parser.parse_args()
-    example = Path(__file__).with_name("example.csv")
+    example = Path(__file__).resolve().parents[1]/"reference"/"nasdaq.csv"
     source = args.csv or example
     title = args.title or source.stem
-    if source.resolve() == example.resolve():
-        title = "海风指数 · 虚构示例"
+    if not args.title and source.resolve() == example.resolve():
+        title = "纳斯达克综合指数 · 收盘选点"
     try:
         render(source, args.output, title, args.bpm, args.fps, args.offset,
                args.width, args.music, args.font, args.fx_gain, args.linear, args.opening,

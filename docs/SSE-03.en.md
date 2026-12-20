@@ -1,8 +1,8 @@
 # SSE-03 · Directing a market history film
 
-[中文](SSE-03.md) · [Example data](examples/island.en.csv) · [Opening plan](examples/island.en.json) · [Render guide](README.en.md)
+[中文](SSE-03.md) · [Reference](../reference/README.md) · [Render guide](render.en.md)
 
-Production standard 3.1 · [Shot guide](PLAYBOOK.en.md)
+Production standard 3.1 · [Shot guide](expressions.en.md)
 
 History gives the audience a reason to care. Prices show scale and duration. Camera and sound give that change a rhythm. The author researches and stages the events. ChartFlare executes the supplied timeline.
 
@@ -10,7 +10,7 @@ History gives the audience a reason to care. Prices show scale and duration. Cam
 
 Substitute another asset. Would every line still fit? Hide the quotes. Can a newcomer explain whose circumstances changed? Restore the chart. What scale, delay or contrast becomes visible? Answer all three before choosing the date range. Look at products, policy, international competition, decisions and market rules.
 
-Our fictional island has a puzzle. Why would generators pay to sell electricity? In the final chapter the same cable returns to service. Every observation and event in the example is invented.
+The reference asks how long a closing record lasted. Leave the line in view through the crash and the failed recovery, then pay it off at the new high.
 
 ## 02 · Choose turning points
 

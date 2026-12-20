@@ -8,7 +8,7 @@ from visuals import Renderer, font_file
 
 class PreviewTests(unittest.TestCase):
     def setUp(self):
-        points = read_points(Path(__file__).with_name("example.csv"))
+        points = read_points(Path(__file__).parent/"fixtures/example.csv")
         self.track = Timeline(points, 108, 30, 0)
 
     def test_storyboard(self):
@@ -29,4 +29,3 @@ class PreviewTests(unittest.TestCase):
         for end in [-1, float("nan"), self.track.duration]:
             with self.assertRaises(ValueError):
                 keyframes(self.track, [0, 1, 2, end])
-

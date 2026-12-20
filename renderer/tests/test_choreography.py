@@ -8,7 +8,7 @@ import numpy as np
 from timeline import Timeline, read_points
 from visuals import Renderer, font_file
 
-ROOT = Path(__file__).parent / "examples"
+ROOT = Path(__file__).parent / "fixtures"
 
 
 class RelayTest(unittest.TestCase):

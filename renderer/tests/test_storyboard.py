@@ -16,9 +16,9 @@ from timeline import Timeline, read_points
 from visuals import Renderer, font_file
 
 ROOT = Path(__file__).resolve().parent
-CSV = ROOT/"examples/island.csv"
-OPEN = ROOT/"examples/island.json"
-PLAN = ROOT/"examples/island.scene.json"
+CSV = ROOT/"fixtures/island.csv"
+OPEN = ROOT/"fixtures/island.json"
+PLAN = ROOT/"fixtures/island.scene.json"
 
 
 class SceneTests(unittest.TestCase):
@@ -61,7 +61,7 @@ class SceneTests(unittest.TestCase):
     def test_public_edits_share_cuts_and_prices(self):
         edits = []
         for name in ("island", "island.en"):
-            prefix = "examples/" + name
+            prefix = "fixtures/" + name
             tr = Timeline(read_points(ROOT/(prefix+".csv"), linear=True), 108, linear=True,
                           opening=ROOT/(prefix+".json"), scene=ROOT/(prefix+".scene.json"))
             self.assertEqual(tr.frames, 617)
