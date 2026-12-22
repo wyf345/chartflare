@@ -1,5 +1,7 @@
 # SSE-03 · Directing a market history film
 
+ChartFlare 2.0 · [Standalone directing guide in Chinese](../ChartFlare.md). Choose a character, object, map or chart as the lead. Price-specific guidance applies only to chart sequences. The renderer is optional.
+
 [中文](SSE-03.md) · [Reference](../reference/README.md) · [Render guide](render.en.md)
 
 Production standard 3.1 · [Shot guide](expressions.en.md)

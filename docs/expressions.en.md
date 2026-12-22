@@ -1,5 +1,7 @@
 # Shot menu
 
+ChartFlare 2.0 · [Standalone directing guide in Chinese](../ChartFlare.md). Choose a character, object, map or chart as the lead. Price-specific guidance applies only to chart sequences. The renderer is optional.
+
 [Home](../README.en.md) · [中文](expressions.md) · [Implementation](render.en.md)
 
 Pick a question first. Give the eye a single action to follow. A party can lead the negotiation while the chart leads on the impact.
