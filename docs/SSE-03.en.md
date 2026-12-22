@@ -1,5 +1,7 @@
 # SSE-03 · What can a chart establish?
 
+[Three visual studies with frame strips and text alternatives](../reference/CASES.md) · A costumed sphere represents a market participant. The chart tip is the latest visible quote. A beat is a timing cue.
+
 [中文](SSE-03.md) · [Example](../reference/README.md)
 
 Remove the chart. What evidence disappears? If nothing changes, the scene may already work.

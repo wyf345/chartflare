@@ -1,5 +1,7 @@
 # Diagnose a missed cue
 
+[Three visual studies with frame strips and text alternatives](../reference/CASES.md) · A costumed sphere represents a market participant. The chart tip is the latest visible quote. A beat is a timing cue.
+
 [Home](../README.en.md) · [中文](expressions.md) · [Implementation](render.en.md)
 
 Play the cut where the viewer first lost the thread. What other reading does the shot permit?

@@ -1,5 +1,11 @@
 <div align="center">
 
+[视觉教学案例库 · 视频、关键帧、纯文字](reference/CASES.md)
+
+[最高编写规范 · 零上下文原则](ChartFlare.md#最高编写规范--零上下文原则)
+
+![金融市场承压时，前方盾牌与脚下支撑同时入画，身后出现支援，随后收市](reference/close-frames.jpg)
+
 <img src="docs/chartflare.svg" alt="ChartFlare" width="280">
 
 **把金融历史拍成一部有节奏的短片**
@@ -22,7 +28,7 @@ ChartFlare 是与 AI 合作拍摄金融历史短片的方法。先看事实允�
 
 [播放纳指样片](https://raw.githubusercontent.com/wyf345/chartflare/main/reference/nasdaq.mp4) · [拆解每次取舍](reference/README.md)
 
-观众要知道一条纪录维持多久，必须记得多年前的高度。于是金线留在原处。若想知道持有期间最难熬的时刻，旧高线能回答多少？带着这个问题看一遍。
+观众要知道一条纪录维持多久，必须记得多年前的高度。于是金线留在原处。若想知道持有期间最难熬的时刻，标记历史高值的水平线能回答多少？带着这个问题看一遍。
 
 ## 从你卡住的地方进入
 

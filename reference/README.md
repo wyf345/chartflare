@@ -1,5 +1,9 @@
 # 如果把金线拿走，还看得出等了多久吗？
 
+[视觉教学案例库 · 视频、关键帧、纯文字](CASES.md)
+
+第一次阅读可以只看文字。波兰球指用旗帜图案、眼神和位移表演的球形角色。行情端点指曲线上最新显示的报价，旧高线标记此前的高值。
+
 [看有声参考片](https://raw.githubusercontent.com/wyf345/chartflare/main/reference/nasdaq.mp4) · [收盘选点](nasdaq.csv) · [本片镜头代码](render.py) · [返回首页](../README.md)
 
 ![同一条旧高线贯穿泡沫顶点、两次下跌和新高](frames.jpg)

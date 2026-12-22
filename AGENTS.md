@@ -1,5 +1,13 @@
 # ChartFlare · 给协作助手
 
+## 最高编写规范 · 零上下文原则
+
+假设读者没有历史对话、内部术语表、影片播放能力或作者在旁解释。每条可单独交付的说明必须让他知道要解决什么、凭什么判断、具体能看见什么，以及什么条件下需要换做法。本条优先于沿用案例、篇幅偏好与既有模板。
+
+- 新概念初次出现就用常用语言解释。片名、版本号和“像上次一样”不能承担解释工作。
+- 引用作品时先交代情境、对象和动作结果。视频配关键帧，关键帧配独立文字。说明实际成片、设计意图、假设练习的区别。缺少影像时明确标为文字示例，不假定读者已看过。
+- 编写后遮住链接、图片和专名。陌生读者能否复述谁发生了什么变化，指出画面依据，并给出一个不适用的条件？缺哪一项就补哪一项。技术说明同理，说明输入、预期输出和失败时先查哪里。
+
 先读 ChartFlare.md 正文。附录、参考片与软件只在有关时查阅。按创作者语言和授权范围交付，已有决定直接继承。局部修改从出现问题的时刻入手。
 
 ## 怎样处理没有先例的任务
@@ -16,4 +24,4 @@
 
 ## English
 
-Read ChartFlare.md first. Identify what changes for the viewer and what the record supports. Try the smallest scene that carries that change. Vary a condition to locate a misleading inference. Work backward from the scene to its prerequisites. Preserve approved work, private inputs and requested audio. Report actual outputs and limits. No preset cast, shot count or renderer is required.
+Assume no shared history or media access. Define unfamiliar terms, describe observable changes in words, and distinguish footage from hypothetical exercises. Read ChartFlare.md first. Identify what changes for the viewer and what the record supports. Try the smallest scene that carries that change. Vary a condition to locate a misleading inference. Work backward from the scene to its prerequisites. Preserve approved work, private inputs and requested audio. Report actual outputs and limits. No preset cast, shot count or renderer is required.
