@@ -1,6 +1,6 @@
 <div align="center">
 
-ChartFlare 2.0 · [Standalone directing guide in Chinese](ChartFlare.md). Choose a character, object, map or chart as the lead. Price-specific guidance applies only to chart sequences. The renderer is optional.
+ChartFlare 2.2 · [Standalone directing guide in Chinese](ChartFlare.md). Choose a character, object, map or chart as the lead. Price-specific guidance applies only to chart sequences. The renderer is optional.
 
 <img src="docs/chartflare.svg" width="280" alt="ChartFlare">
 
@@ -41,7 +41,7 @@ Use only the devices that earn their place. [See the full menu](docs/expressions
 
 Download the ZIP, extract it and open the folder in a local AI coding assistant. Start with this brief.
 
-> Read AGENTS.md and docs/expressions.en.md. Help me explain [event] to someone who has never traded. Pitch one opening question. Cite the turning points. Give me a shot list with one visible action, optional data and sound cue per shot. Explain your choice of visual devices. Wait for approval before making the local film. Flag missing data or assets.
+> Read ChartFlare.md first. For [topic], identify the distinction the audience needs and evidence that supports it. Sketch a scene, change one condition to test when it fails, then plan the surrounding shots. Respect the agreed scope.
 
 With a chat-only assistant, upload the guides and run the suggested commands yourself. Choose music you can use. Review the opening and the main impact before the full export.
 
