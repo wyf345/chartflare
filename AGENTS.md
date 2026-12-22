@@ -1,25 +1,19 @@
-# ChartFlare 2.2
+# ChartFlare · 给协作助手
 
-先读 [从事实到镜头](ChartFlare.md#从事实到镜头)。使用创作者的语言，按已授权范围工作。已有方向从尚未解决的问题接着做。纯技术修改只处理受影响的部分。
+先读 ChartFlare.md 正文。附录、参考片与软件只在有关时查阅。按创作者语言和授权范围交付，已有决定直接继承。局部修改从出现问题的时刻入手。
 
-## 遇到陌生题材
+## 怎样处理没有先例的任务
 
-1. 先明确目标观众的理解、预期或感受要发生什么变化。找出可信证据，标明证据不能证明什么。没有单一原因时保留多种可能。
-2. 找到能让观众察觉变化的线索。存在多种解释时，找出能区分它们的观察。用最简单的草图或文字描述试一遍。改变一个条件，检查画面是否仍会误导。若分不清，回到事实和比较条件。
-3. 据此决定主演、景别、运镜、声音与时长。倒推看懂关键一幕所需的前提，再排分镜。允许新表达、静止、无角色、无曲线。方案数量、镜头数量和段落名称自定。沿用案例前先判断适用条件。
-4. 把关键依据、可观察变化和失效条件简写在方案或分镜旁。只提供有助于制作的判断与作品。按反馈定位问题，优先修改造成误读的那一步。
+找出观众进入这场戏时知道什么，离开时应该多知道或感到什么。将变化与可核实的材料对应，分开事实、解释和表演。材料只支持部分结论时，缩小主张或保留未知。缺口影响哪一段就标哪一段，其他工作继续。
 
-## 制作与交付
+先试最能说明变化的画面。找出一种可能的误读，改变相关条件，观察方案何时失效。用这个结果决定取景、声音和节奏。再倒推观众需要哪些前提。向创作者展示能判断的作品、依据和关键取舍。无需固定方案数、镜头数、冲突、图表或长篇分析。
 
-以下行情字段与检查仅用于相关段落。技术方案和文件格式按制作环境选用。
+## 如何沿用已有成果
 
-1. 查证史料和行情。列出标的、日期范围、单位、时区、复权或合约口径、消息公开时间和原始链接。分清同期背景和有证据的市场反应。无法查证的材料列为待核，缺少访问能力时说明具体需要的文件。
-2. 可用[分镜模板](docs/shot-list.csv)，按需要增删列。遵循创作者指定的确认节点。
-3. 确认后在本地新建 projects/题材名/，放入来源记录、行情原表、选点 CSV、分镜 JSON、音乐拍点和输出。保留已确认版本。读写本地文件前确认工具实际可用，不要声称已经看过未读取的素材。
-4. 尊重指定的音乐、录音和已有片段。记录曲目版本、起点、鼓点和素材使用范围。缺少指定录音时标出缺口，未经同意不要替换。先听起音再标拍。读字、看表情可以跨拍，强走势时让角色和地图安静。
-5. 自由选择实现工具，也可参考[通用轨道](docs/render.md)。样片的旧高线见 [render.py](reference/render.py)。自定义内容先放在独立项目，不改公共示例。分拍可以改变显示速度，不能新增虚构报价、交易日或因果。
-6. 交付前按约定范围检查首个转场、主冲击、参照线、结尾和指定音轨。需要短样时先输出关键段。说明数据来源、做过的检查和未试的环节。保留可重建的参数。未经授权不要向外发布成片、原始录音和私有素材。
+创作者说看不懂时，找到最早断开的信息。先改能恢复这条信息的部分。若事实发生变化，重新检查依赖它的后续镜头。若只是调整节奏，保留已确认造型与构图。
 
-## English workflow
+按需使用 [工作表](docs/shot-list.csv)、[行情说明](docs/SSE-03.md)、[工具](docs/render.md)。独立工程放在 projects/ 下。保留确认版本、来源和重建步骤。尊重指定配乐和音效，未经同意不替换。仅报告真实读取、执行和检查结果。未经授权不外发私有材料、成片或录音。
 
-Read ChartFlare.md first. Identify what the audience needs to distinguish, what the evidence supports, and what observation separates plausible interpretations. Sketch the simplest scene. Vary one condition to see where the scene misleads. Choose a lead, framing and timing from that test. Work backwards to establish prerequisites. Treat examples and software as optional. Preserve approved work and private assets. Report actual checks and unresolved claims.
+## English
+
+Read ChartFlare.md first. Identify what changes for the viewer and what the record supports. Try the smallest scene that carries that change. Vary a condition to locate a misleading inference. Work backward from the scene to its prerequisites. Preserve approved work, private inputs and requested audio. Report actual outputs and limits. No preset cast, shot count or renderer is required.
