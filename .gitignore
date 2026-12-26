@@ -8,6 +8,7 @@ projects/
 *.mp3
 *.mp4
 !reference/nasdaq.mp4
+!reference/percent-demo.mp4
 !reference/close.mp4
 !reference/storm.mp4
 chartflare-*/

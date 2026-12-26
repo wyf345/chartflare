@@ -1,5 +1,7 @@
 # ChartFlare · Directing financial history with AI
 
+[First project](START_HERE.md) · [Three storyboard rows](docs/first-shot.csv) · [Silent six-second result](reference/percent-demo.mp4). From the repository root with Python 3.10+, Pillow 10.1+ and FFmpeg with libx264 available, run `python reference/percent_demo.py`. Four tokens become two, then three. The second percentage uses the smaller base.
+
 **Scope.** The [Hong Kong walkthrough](reference/HONG-KONG.md) and [filled storyboard](docs/shot-list-hk.csv) illustrate custom animation. Its generation code is not included. To rebuild the Nasdaq visuals use `python reference/render.py -o my-nasdaq.mp4` after [setup](docs/render.en.md). The generic renderer does not add the record line.
 
 [Three visual studies with frame strips and text alternatives](reference/CASES.md) · A costumed sphere represents a market participant. The chart tip is the latest visible quote. A beat is a timing cue.
