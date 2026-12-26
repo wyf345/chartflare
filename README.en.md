@@ -1,5 +1,7 @@
 # ChartFlare · Directing financial history with AI
 
+**Scope.** The [Hong Kong walkthrough](reference/HONG-KONG.md) and [filled storyboard](docs/shot-list-hk.csv) illustrate custom animation. Its generation code is not included. To rebuild the Nasdaq visuals use `python reference/render.py -o my-nasdaq.mp4` after [setup](docs/render.en.md). The generic renderer does not add the record line.
+
 [Three visual studies with frame strips and text alternatives](reference/CASES.md) · A costumed sphere represents a market participant. The chart tip is the latest visible quote. A beat is a timing cue.
 
 A countdown gives a waiting character an end date. What if nobody knew when the answer would come? Show the unsigned application as the seasons change, provided the record supports that passage of time.

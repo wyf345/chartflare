@@ -1,5 +1,7 @@
 # Can the local tools express this scene?
 
+Use the dedicated reference script for the gold line. Generic previews choose effect cues automatically. Scene exports without music or effects may be silent. Use `--font` with a local CJK font if text fails.
+
 [Home](../README.en.md) · [Shot menu](expressions.en.md) · [Track settings](tracks.en.md)
 
 Decide what should survive the cut. For a custom scene beyond the supported tracks, use an independent implementation.

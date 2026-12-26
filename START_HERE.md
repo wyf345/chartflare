@@ -1,5 +1,7 @@
 # 开始一次创作
 
+[跟做一次香港篇](reference/HONG-KONG.md) · [已填分镜](docs/shot-list-hk.csv) · [空白模板](docs/shot-list.csv)。香港篇供学习定制镜头，想直接运行代码请用[纳指专用脚本](docs/render.md)。
+
 [视觉教学案例库 · 视频、关键帧、纯文字](reference/CASES.md)
 
 第一次阅读可以只看文字。波兰球指用旗帜图案、眼神和位移表演的球形角色。行情端点指曲线上最新显示的报价，旧高线标记此前的高值。

@@ -1,5 +1,9 @@
 # Changelog
 
+## 教学案例与复现入口
+
+- 补充香港篇制作过程和已填分镜，修正收市片尾。分开介绍方法、定制动画与纳指专用脚本。
+
 ## 零上下文原则与视觉案例库
 
 - 独立阅读优先。加入两段静音动画、两组关键帧及三个成片案例的文字替代，标明教学重拍与原片的区别。
@@ -38,7 +42,7 @@
 - 标题、说明、左右双方、关系和离线地图可独立定时。新增同日分时报价、收尾对照曲线、指定音乐起点、本地录音音效和渲染前检查。原命令继续可用。见[中文分镜指南](docs/tracks.md)。
 - Time headlines, supporting text, participants, relationships and offline routes separately. Compare two markets on a shared row, including intraday observations.
 - Choose a music in-point and gain. Load recordings explicitly for scene effects, including the rewind. Check timing and media with `--inspect` and preview four frames before encoding.
-- Try either language with `python cinema_demo.py --scene` or `python cinema_demo.py --scene --en`. Existing commands still work. See the [English scene guide](docs/tracks.en.md).
+- The former island demo was retired. See the [current rendering guide](docs/render.en.md).
 
 ## 1.0.0 — Cinematic Storytelling · 2026-12-19
 

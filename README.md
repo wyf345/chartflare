@@ -1,22 +1,30 @@
 <div align="center">
 
-[视觉教学案例库 · 视频、关键帧、纯文字](reference/CASES.md)
-
-[最高编写规范 · 零上下文原则](ChartFlare.md#最高编写规范--零上下文原则)
-
-![金融市场承压时，前方盾牌与脚下支撑同时入画，身后出现支援，随后收市](reference/close-frames.jpg)
-
 <img src="docs/chartflare.svg" alt="ChartFlare" width="280">
 
-**把金融历史拍成一部有节奏的短片**
+**和 AI 一起把金融历史拍成短片**
 
-[English](README.en.md) · [下载到电脑](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip) · [给 AI 的制作说明](AGENTS.md) · [表达方式清单](docs/expressions.md)
+[English](README.en.md) · [下载主分支](https://github.com/wyf345/chartflare/archive/refs/heads/main.zip) · [第一次使用](START_HERE.md)
 
 </div>
 
-一张迟迟没有签字的申请，怎样让人感到时间正在流逝？如果当事人不知道何时有答复，倒计时就泄露了他不可能知道的事。
+ChartFlare 提供一套跨工具的创作方法。先找出观众最容易看错的地方，再决定怎么拍。
 
-ChartFlare 是与 AI 合作拍摄金融历史短片的方法。先看事实允许观众知道什么，再让这个限制决定画面。换题材、模型或制作软件，都可以沿用这个过程。
+|我想做什么|打开这里|能得到什么|
+|---|---|---|
+|让 AI 帮我设计新片|[单文件导演手册](ChartFlare.md) · [工作指令](AGENTS.md)|从史实推导分镜，可用自己的工具制作|
+|看别人怎么做|[香港篇完整过程](reference/HONG-KONG.md) · [案例库](reference/CASES.md)|看片段、读取舍、下载[填好的分镜表](docs/shot-list-hk.csv)|
+|在本地跑示例|[纳指重建步骤](docs/render.md) · [可选渲染器](renderer/)|用专用脚本重建纳指画面，通用工具可制作行情动画|
+
+## 香港篇 · 一场戏怎么设计
+
+**下图取自定制动画。** 仓库提供静音片段、关键帧和文字教学。船、风暴、盾牌、后滑与回望等镜头需要单独制作，仓库未包含香港篇的生成代码。
+
+[![卖单撞向港元盾，脚下支撑倾斜，身后出现支援，随后收市](reference/close-frames.jpg)](reference/HONG-KONG.md)
+
+[读完整过程](reference/HONG-KONG.md) · [选镜方法](docs/expressions.md) · [零上下文原则](ChartFlare.md#最高编写规范--零上下文原则)
+
+## 试一个自己的题材
 
 **[第一次使用](START_HERE.md) · [单文件导演手册](ChartFlare.md) · [复制全文](https://raw.githubusercontent.com/wyf345/chartflare/main/ChartFlare.md)**
 

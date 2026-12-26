@@ -1,4 +1,4 @@
-"""ChartFlare starter kit. Run python starter.py --help."""
+"""ChartFlare starter kit. Run python renderer/starter.py --help from the repository root. For the gold line use python reference/render.py -o my-nasdaq.mp4."""
 import argparse
 import csv
 import math

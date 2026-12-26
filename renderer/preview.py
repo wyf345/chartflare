@@ -1,4 +1,4 @@
-"""Render a four-shot ChartFlare contact sheet without encoding a video."""
+"""Render a four-shot ChartFlare contact sheet using generic chart cues. For the gold line use python reference/render.py -o my-nasdaq.mp4."""
 import argparse
 import math
 from pathlib import Path
@@ -52,7 +52,7 @@ def sheet(view, frames):
         text(x, 176, f"0{i+1}    /    {int(elapsed//60):02d}:{elapsed%60:05.2f}", 23, gold)
         shot = Image.fromarray(view.frame(frame))
         paper.paste(shot.resize((360, 640), Image.Resampling.LANCZOS), (x, 222))
-    text(53, 909, "SSE-03     /     STORYBOARD" if view.tl.scene else "SSE-02     /     STORYBOARD", 21, grey)
+    text(53, 909, "SCENE     /     PREVIEW" if view.tl.scene else "CHART     /     PREVIEW", 21, grey)
     text(1547, 909, f"9:16     /     {view.tl.fps} FPS     /     {view.tl.duration:.2f} S", 21, grey, "rt")
     return paper
 
